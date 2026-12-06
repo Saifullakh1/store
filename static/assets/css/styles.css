@@ -607,6 +607,25 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 .product-card .btn:hover { background: var(--indigo); color: var(--paper); }
 
+/* ---------- Product card: extras ---------- */
+.product-card .desc {
+  font-size: 12px; line-height: 1.4;
+  color: var(--fg-mute);
+  margin-bottom: var(--s2);
+}
+.product-card .no-photo {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  font-family: var(--ff-mono); font-size: 12px;
+  color: var(--fg-mute);
+}
+.product-card--sold .img-wrap img { filter: grayscale(1); opacity: 0.6; }
+.product-card .btn--disabled,
+.product-card .btn--disabled:hover {
+  background: var(--bg); color: var(--fg-mute);
+  cursor: not-allowed;
+}
+
 /* ---------- Discount banner (2-up) ---------- */
 .discount-row {
   display: grid;

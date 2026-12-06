@@ -190,20 +190,41 @@
         </div>
 
         <div class="products">
-            {% for product in products %}
-  <article class="product-card">
-    <div class="img-wrap">
-      <button class="wishlist" aria-label="Wishlist">♡</button>
-      <img src="{{ product.image.url }}" alt="{{ product.title }}" />
-    </div>
-    <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
-    <a href="product.html" class="name">{{ product.title }}</a>
-    <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
-    <a href="cart.html" class="btn">Order now →</a>
-  </article>
-  {% empty %}
-  <p>Продуктов пока нет</p>
-  {% endfor %}
+          {% for product in products %}
+          <article class="product-card{% if product.count == 0 %} product-card--sold{% endif %}">
+            <div class="img-wrap">
+              {% if product.count == 0 %}
+              <span class="badge badge--sale">Нет в наличии</span>
+              {% elif product.count <= 10 %}
+              <span class="badge badge--sale">Осталось {{ product.count }}</span>
+              {% endif %}
+              <button class="wishlist" aria-label="Wishlist">♡</button>
+              {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy" />
+              {% else %}
+              <div class="no-photo">Нет фото</div>
+              {% endif %}
+            </div>
+
+            {% if product.count > 0 %}
+            <div class="stock"><span class="dot"></span>В наличии · {{ product.count }} шт.</div>
+            {% else %}
+            <div class="stock">Нет в наличии</div>
+            {% endif %}
+
+            <a href="product.html" class="name">{{ product.title }}</a>
+            <p class="desc">{{ product.description|truncatechars:70 }}</p>
+            <div class="price"><span class="now">{{ product.price }} {{ product.get_currency_display }}</span></div>
+
+            {% if product.count > 0 %}
+            <a href="cart.html" class="btn">Order now →</a>
+            {% else %}
+            <span class="btn btn--disabled">Нет в наличии</span>
+            {% endif %}
+          </article>
+          {% empty %}
+          <p>Продуктов пока нет</p>
+          {% endfor %}
         </div>
       </div>
     </section>
