@@ -190,68 +190,20 @@
         </div>
 
         <div class="products">
-          <article class="product-card">
-            <div class="img-wrap">
-              <span class="badge">New</span>
-              <button class="wishlist" aria-label="Wishlist">♡</button>
-              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80&auto=format&fit=crop" alt="Galaxy Note 20 Ultra 5G" />
-            </div>
-            <div class="stock"><span class="dot"></span>In stock · 52 items</div>
-            <a href="product.html" class="name">Galaxy Note 20 Ultra 5G</a>
-            <div class="price"><span class="now">$2,780</span></div>
-            <div class="stars">★★★★★ <span class="count">(56)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
-
-          <article class="product-card">
-            <div class="img-wrap">
-              <span class="badge badge--sale">Sale</span>
-              <button class="wishlist" aria-label="Wishlist">♡</button>
-              <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?w=500&q=80&auto=format&fit=crop" alt="iPad 10th Generation" />
-            </div>
-            <div class="stock"><span class="dot"></span>In stock · 32 items</div>
-            <a href="product.html" class="name">iPad 10th Generation</a>
-            <div class="price"><span class="now">$1,780</span><span class="was">$1,980</span></div>
-            <div class="stars">★★★★★ <span class="count">(124)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
-
-          <article class="product-card">
-            <div class="img-wrap">
-              <button class="wishlist" aria-label="Wishlist">♡</button>
-              <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500&q=80&auto=format&fit=crop" alt="Galaxy Note 20 Ultra 5G mint" />
-            </div>
-            <div class="stock"><span class="dot"></span>In stock · 41 items</div>
-            <a href="product.html" class="name">Galaxy Note 20 Ultra 5G</a>
-            <div class="price"><span class="now">$2,780</span></div>
-            <div class="stars">★★★★☆ <span class="count">(89)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
-
-          <article class="product-card">
-            <div class="img-wrap">
-              <span class="badge">New</span>
-              <button class="wishlist" aria-label="Wishlist">♡</button>
-              <img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=500&q=80&auto=format&fit=crop" alt="Samsung S21 Ultra" />
-            </div>
-            <div class="stock"><span class="dot"></span>In stock · 24 items</div>
-            <a href="product.html" class="name">Samsung S21 Ultra</a>
-            <div class="price"><span class="now">$2,780</span></div>
-            <div class="stars">★★★★★ <span class="count">(212)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
-
-          <article class="product-card">
-            <div class="img-wrap">
-              <button class="wishlist" aria-label="Wishlist">♡</button>
-              <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&q=80&auto=format&fit=crop" alt="Samsung Galaxy Note 20" />
-            </div>
-            <div class="stock"><span class="dot"></span>In stock · 67 items</div>
-            <a href="product.html" class="name">Samsung Galaxy Note 20</a>
-            <div class="price"><span class="now">$2,780</span></div>
-            <div class="stars">★★★★★ <span class="count">(98)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
+            {% for product in products %}
+  <article class="product-card">
+    <div class="img-wrap">
+      <button class="wishlist" aria-label="Wishlist">♡</button>
+      <img src="{{ product.image.url }}" alt="{{ product.title }}" />
+    </div>
+    <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
+    <a href="product.html" class="name">{{ product.title }}</a>
+    <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
+    <a href="cart.html" class="btn">Order now →</a>
+  </article>
+  {% empty %}
+  <p>Продуктов пока нет</p>
+  {% endfor %}
         </div>
       </div>
     </section>
