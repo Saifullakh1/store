@@ -19,11 +19,17 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from products import views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('products.urls'))
+
+    # Главная страница
+    path('', views.index, name='home'),
+
+    # Страница товара
+    path('', include('products.urls')),
 ]
 
-
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-urlpatterns += static(settings.STATIC_URL, document_root = settings.STATIC_ROOT)
+urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
