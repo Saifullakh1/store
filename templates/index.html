@@ -253,21 +253,22 @@
           {% for product in products %}
           <article class="product-card">
             <div class="img-wrap">
-              <span class="badge">New</span>
               <button class="wishlist" aria-label="Wishlist">♡</button>
               {% if product.image %}
               <img src="{{ product.image.url }}" alt="{{ product.title }}" />
               {% endif %}
             </div>
-            <div class="stock"><span class="dot"></span>В наличии · {{ product.count }} шт.</div>
-            <a href="#" class="name">{{ product.title }}</a>
-            <p>{{ product.description|truncatewords:12 }}</p>
+            {% if product.count > 0 %}
+            <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
+            {% else %}
+            <div class="stock">Out of stock</div>
+            {% endif %}
+            <a href="product.html" class="name">{{ product.title }}</a>
             <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
-            <div class="stars">★★★★★ <span class="count">(56)</span></div>
-            <a href="#" class="btn">Order now →</a>
+            <a href="cart.html" class="btn">Order now →</a>
           </article>
           {% empty %}
-          <p>Товаров пока нет.</p>
+          <p>Товаров пока нет</p>
           {% endfor %}
         </div>
       </div>
