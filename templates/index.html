@@ -321,41 +321,15 @@
           </a>
         </div>
         <div class="cats-grid">
-          <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
-            <div class="name">Watch</div>
-            <div class="count">28 Products</div>
-          </a>
-          <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
-            <div class="name">Camera</div>
-            <div class="count">42 Products</div>
-          </a>
-          <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
-            <div class="name">Smart Phone</div>
-            <div class="count">76 Products</div>
-          </a>
-          <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
-            <div class="name">Accessories</div>
-            <div class="count">112 Products</div>
-          </a>
-          <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
-            <div class="name">Smart Buds</div>
-            <div class="count">35 Products</div>
-          </a>
+          {% for category in categories %}
+            <a href="shop.html" class="cat-tile">
+              <div class="pic"><img
+                  src="{{ category.image.url }}"
+                  alt="" /></div>
+              <div class="name">{{ category.title }}</div>
+              <div class="count">{{ category.product_category.count }} Products</div>
+            </a>
+          {% endfor %}
         </div>
       </div>
     </section>
