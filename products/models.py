@@ -1,7 +1,7 @@
 from django.db import models
 
 
-class CurrencyChoice(models.Choices):
+class CurrencyChoice(models.TextChoices):
     som = 'Som'
     dollar = 'Dollar'
     euro = 'Euro'
