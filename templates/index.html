@@ -229,10 +229,10 @@
     </section>
 
     <!-- TRENDING PRODUCTS -->
-    <section class="section" style="padding-top: var(--s5)">
+    <section class="section" id="products" style="padding-top: var(--s5)">
       <div class="container">
         <div class="section-head">
-          <h2>Trending Products</h2>
+          <h2>{% if selected_category %}{{ selected_category.title }}{% else %}Trending Products{% endif %}</h2>
           <a href="shop.html" class="view-all">View all
             <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
               <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -263,7 +263,7 @@
             {% else %}
             <div class="stock">Out of stock</div>
             {% endif %}
-            <a href="product.html" class="name">{{ product.title }}</a>
+            <a href="{% url 'productinfo' product.id %}" class="name">{{ product.title }}</a>
             <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
             <a href="cart.html" class="btn">Order now →</a>
           </article>
@@ -322,7 +322,7 @@
         </div>
         <div class="cats-grid">
           {% for category in categories %}
-            <a href="shop.html" class="cat-tile">
+            <a href="{% url 'category_products' category.id %}#products" class="cat-tile">
               <div class="pic"><img
                   src="{{ category.image.url }}"
                   alt="" /></div>

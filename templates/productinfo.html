@@ -1,0 +1,151 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ product.title }} — Sprylo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+</head>
+<body>
+
+    <div class="utility">
+        <div class="container">
+            <span class="promo"><span class="tag">SALE</span> Free shipping on orders over $50 · 30-day returns</span>
+            <span class="links">
+                <a href="#">Track order</a>
+                <a href="#">Help</a>
+                <a href="#">EN · USD</a>
+            </span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="{% url 'index' %}" class="brand">
+                <span class="brand-mark">S</span> Sprylo
+            </a>
+
+            <form class="search" role="search" onsubmit="event.preventDefault();">
+                <input type="text" placeholder="Search for products, brands, categories…" aria-label="Search">
+                <button type="submit" aria-label="Search">⌕</button>
+            </form>
+
+            <div class="icon-row">
+                <a href="#" class="icon-btn" aria-label="Account">♙</a>
+                <a href="#" class="icon-btn" aria-label="Wishlist">♡</a>
+                <a href="#" class="icon-btn icon-btn--cart" aria-label="Cart">▢</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Primary">
+        <div class="container">
+            <a href="{% url 'index' %}" class="all-cats">☰ All Categories</a>
+            <div class="main-nav">
+                <a href="{% url 'index' %}">Home</a>
+                <a href="#">Shop</a>
+                <a href="#main" aria-current="page">Products</a>
+                <a href="#">Cart</a>
+                <a href="#">Contact</a>
+            </div>
+            <span class="nav-cta">UP TO <strong>60% OFF</strong> ALL ITEMS</span>
+        </div>
+    </nav>
+
+    <main id="main">
+        <div class="container">
+            <div class="crumbs">
+                <a href="{% url 'index' %}">Home</a>
+                <span class="sep">›</span>
+                <span>{{ product.title }}</span>
+            </div>
+
+            <section class="product-detail">
+                <div class="gallery-main">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                    {% else %}
+                        <p>Фото товара пока нет</p>
+                    {% endif %}
+                </div>
+
+                <div class="pdp-info">
+                    {% if product.category %}
+                        <div class="pdp-cat">{{ product.category }}</div>
+                    {% endif %}
+
+                    <h1>{{ product.title }}</h1>
+                    <p class="desc">{{ product.description }}</p>
+
+                    <div class="price-row">
+                        <span class="now">{{ product.price }} {{ product.currency }}</span>
+                    </div>
+
+                    <div class="option-block">
+                        <div class="label">Количество в наличии</div>
+                        <p>{{ product.count }}</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="mark"><span class="brand-mark">S</span> Sprylo</div>
+                    <p>Modern tech &amp; gadgets — shipped fast and supported well.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Popular Categories</h4>
+                    <ul>
+                        <li><a href="#">Laptops &amp; Desktops</a></li>
+                        <li><a href="#">Smart Watches</a></li>
+                        <li><a href="#">Headphones</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Let us help you</h4>
+                    <ul>
+                        <li><a href="#">My account</a></li>
+                        <li><a href="#">My order</a></li>
+                        <li><a href="#">Help centre</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Reviews</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Get to know us</h4>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Sprylo · All rights reserved</span>
+                <span>Free HTML template · No framework · No build step</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
