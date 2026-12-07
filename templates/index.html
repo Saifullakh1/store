@@ -313,7 +313,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Shop by category</h2>
-          <a href="shop.html" class="view-all">View all products
+          <a href="" class="view-all">View all products
             <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
               <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                 stroke-linejoin="round" />
@@ -322,7 +322,7 @@
         </div>
         <div class="cats-grid">
           {% for category in categories %}
-            <a href="shop.html" class="cat-tile">
+            <a href="{% url 'shop' category.id %}" class="cat-tile">
               <div class="pic"><img
                   src="{{ category.image.url }}"
                   alt="" /></div>

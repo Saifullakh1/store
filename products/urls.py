@@ -1,7 +1,8 @@
 from django.urls import path
-from .views import index
+from .views import index, shop
 
 
 urlpatterns = [
-    path('', index, name='index')
+    path('', index, name='index'),
+    path('shop/<int:category>/', shop, name='shop')
 ]
