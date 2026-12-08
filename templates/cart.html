@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +28,7 @@
         <a href="#" class="icon-btn" aria-label="Account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></a>
         <a href="#" class="icon-btn" aria-label="Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count">3</span></a>
         <a href="cart.html" class="icon-btn icon-btn--cart" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg><span class="count">3</span></a>
-        <button class="nav-toggle" aria-label="Open menu">≡</button>
+        <button type="button" class="nav-toggle" aria-label="Open menu">≡</button>
       </div>
     </div>
   </header>
@@ -45,7 +46,7 @@
   </nav>
 
   <div class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head"><a href="index.html" class="brand"><span class="brand-mark">S</span> Sprylo</a><button class="drawer-close">Close ✕</button></div>
+    <div class="drawer-head"><a href="index.html" class="brand"><span class="brand-mark">S</span> Sprylo</a><button type="button" class="drawer-close">Close ✕</button></div>
     <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="product.html">Products</a><a href="cart.html">Cart</a><a href="contact.html">Contact</a>
   </div>
 
@@ -66,54 +67,54 @@
           <div>
             <div class="cart-list">
               <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=200&q=80&auto=format&fit=crop" alt="" /></div>
+                <div class="pic"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=200&q=80&auto=format&fit=crop" alt="Apple HomePod 2nd Gen Speaker" /></div>
                 <div class="info">
                   <div class="name">Apple HomePod 2nd Gen Speaker</div>
                   <div class="variant">White · Stereo pair · No AppleCare</div>
                 </div>
                 <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
+                  <button type="button" data-act="-" aria-label="Decrease">−</button>
                   <input type="text" value="1" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
+                  <button type="button" data-act="+" aria-label="Increase">+</button>
                 </div>
                 <span class="subtotal">$280</span>
-                <button class="remove" aria-label="Remove">✕</button>
+                <button type="button" class="remove" aria-label="Remove">✕</button>
               </article>
 
               <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80&auto=format&fit=crop" alt="" /></div>
+                <div class="pic"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80&auto=format&fit=crop" alt="Apple Watch Series 9" /></div>
                 <div class="info">
                   <div class="name">Apple Watch Series 9</div>
                   <div class="variant">41mm · Midnight aluminum · Sport band M/L</div>
                 </div>
                 <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
+                  <button type="button" data-act="-" aria-label="Decrease">−</button>
                   <input type="text" value="1" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
+                  <button type="button" data-act="+" aria-label="Increase">+</button>
                 </div>
                 <span class="subtotal">$680</span>
-                <button class="remove" aria-label="Remove">✕</button>
+                <button type="button" class="remove" aria-label="Remove">✕</button>
               </article>
 
               <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=200&q=80&auto=format&fit=crop" alt="" /></div>
+                <div class="pic"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=200&q=80&auto=format&fit=crop" alt="Beats Studio Buds Pro" /></div>
                 <div class="info">
                   <div class="name">Beats Studio Buds Pro</div>
                   <div class="variant">Black · Active noise cancelling</div>
                 </div>
                 <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
-                  <input type="text" value="2" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
+                  <button type="button" data-act="-" aria-label="Decrease">−</button>
+                  <input type="text" value="1" inputmode="numeric" aria-label="Quantity" />
+                  <button type="button" data-act="+" aria-label="Increase">+</button>
                 </div>
-                <span class="subtotal">$560</span>
-                <button class="remove" aria-label="Remove">✕</button>
+                <span class="subtotal">$280</span>
+                <button type="button" class="remove" aria-label="Remove">✕</button>
               </article>
             </div>
 
             <div style="margin-top: var(--s5); display: flex; gap: var(--s3); flex-wrap: wrap">
               <a href="shop.html" class="btn btn--ghost">← Continue shopping</a>
-              <button class="btn btn--ghost">Update cart</button>
+              <button type="button" class="btn btn--ghost">Update cart</button>
             </div>
 
             <!-- Trust strip -->
@@ -147,15 +148,15 @@
 
             <div class="promo-input">
               <input type="text" placeholder="Promo code" />
-              <button>Apply</button>
+              <button type="button">Apply</button>
             </div>
 
-            <div class="cart-line"><span>Subtotal · 3 items</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">$1,520.00</span></div>
+            <div class="cart-line"><span>Subtotal · 3 items</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">$1,240.00</span></div>
             <div class="cart-line"><span>Shipping</span><span style="color: var(--emerald); font-weight: 600">Free</span></div>
-            <div class="cart-line"><span>Estimated tax</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">$121.60</span></div>
+            <div class="cart-line"><span>Estimated tax</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">$99.20</span></div>
             <div class="cart-line"><span>Promo · WELCOME20</span><span style="color: var(--rose); font-family:var(--ff-display); font-weight:600">−$56.00</span></div>
 
-            <div class="cart-line is-total"><span>Total</span><span>$1,585.60</span></div>
+            <div class="cart-line is-total"><span>Total</span><span>$1,283.20</span></div>
 
             <a href="#" class="btn btn--indigo btn--block">Proceed to checkout →</a>
 
@@ -207,6 +208,122 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+ <script src="{% static 'assets/js/main.js' %}" defer></script>
+  <script>
+    (function () {
+      const cartList = document.querySelector('.cart-list');
+      if (!cartList) return;
+
+      const TAX_RATE = 0.08;
+      let promoDiscount = 56;
+
+      const formatMoney = (val) =>
+        '$' + Number(val).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+
+      const parseMoney = (text) =>
+        parseFloat(String(text || '').replace(/[^0-9.-]+/g, '')) || 0;
+
+      // Сохраняем цену за 1 штуку для каждой строки
+      cartList.querySelectorAll('.cart-row').forEach((row) => {
+        const qtyInput = row.querySelector('.qty input');
+        const subtotalEl = row.querySelector('.subtotal');
+        const qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
+        const unitPrice = parseMoney(subtotalEl && subtotalEl.textContent) / qty;
+        row.dataset.unitPrice = String(unitPrice);
+        if (qtyInput) qtyInput.value = qty;
+        if (subtotalEl) subtotalEl.textContent = formatMoney(unitPrice * qty);
+      });
+
+      function recalculateCart() {
+        let subtotal = 0;
+        let totalItems = 0;
+
+        cartList.querySelectorAll('.cart-row').forEach((row) => {
+          const qtyInput = row.querySelector('.qty input');
+          const subtotalEl = row.querySelector('.subtotal');
+          const unitPrice = parseFloat(row.dataset.unitPrice) || 0;
+          const qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
+
+          const rowTotal = unitPrice * qty;
+          subtotal += rowTotal;
+          totalItems += qty;
+
+          if (subtotalEl) subtotalEl.textContent = formatMoney(rowTotal);
+        });
+
+        const discount = subtotal > 0 ? Math.min(promoDiscount, subtotal) : 0;
+        const tax = subtotal * TAX_RATE;
+        const total = Math.max(0, subtotal + tax - discount);
+
+        const lines = document.querySelectorAll('.cart-summary .cart-line:not(.is-total)');
+        if (lines[0]) {
+          lines[0].firstElementChild.textContent = `Subtotal · ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+          lines[0].lastElementChild.textContent = formatMoney(subtotal);
+        }
+        if (lines[2]) lines[2].lastElementChild.textContent = formatMoney(tax);
+        if (lines[3]) lines[3].lastElementChild.textContent = discount > 0 ? `−${formatMoney(discount)}` : formatMoney(0);
+
+        const totalEl = document.querySelector('.cart-summary .cart-line.is-total span:last-child');
+        if (totalEl) totalEl.textContent = formatMoney(total);
+
+        const headerCartCount = document.querySelector('.icon-btn--cart .count');
+        if (headerCartCount) headerCartCount.textContent = totalItems;
+      }
+
+      cartList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.qty button[data-act]');
+        if (btn) {
+          const row = btn.closest('.cart-row');
+          const input = row && row.querySelector('.qty input');
+          if (!input) return;
+
+          let val = parseInt(input.value, 10) || 1;
+          if (btn.dataset.act === '+') val += 1;
+          if (btn.dataset.act === '-') val = Math.max(1, val - 1);
+
+          input.value = val;
+          recalculateCart();
+          return;
+        }
+
+        const removeBtn = e.target.closest('.cart-row .remove');
+        if (removeBtn) {
+          const row = removeBtn.closest('.cart-row');
+          if (row) row.remove();
+          recalculateCart();
+        }
+      });
+
+      cartList.addEventListener('change', (e) => {
+        const input = e.target.closest('.qty input');
+        if (!input) return;
+        input.value = Math.max(1, parseInt(input.value, 10) || 1);
+        recalculateCart();
+      });
+
+      const promoBox = document.querySelector('.promo-input');
+      if (promoBox) {
+        const promoInput = promoBox.querySelector('input');
+        const promoBtn = promoBox.querySelector('button');
+        if (promoBtn) {
+          promoBtn.addEventListener('click', () => {
+            const code = ((promoInput && promoInput.value) || '').trim().toUpperCase();
+            if (code === 'WELCOME20') promoDiscount = 56;
+            else if (code === 'SPRYLO10') promoDiscount = 30;
+            else if (!code) promoDiscount = 0;
+            else promoDiscount = 20;
+            recalculateCart();
+          });
+        }
+      }
+
+      recalculateCart();
+    })();
+  </script>
+</body>
+</html>
 </body>
 </html>

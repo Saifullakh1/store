@@ -1,5 +1,7 @@
-.idea/
-env/
+.venv/
+venv/
 __pycache__/
-media/
-db.sqlite3
+*.py[cod]
+*.sqlite3
+.env
+.DS_Store
