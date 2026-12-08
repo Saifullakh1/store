@@ -11,7 +11,6 @@ def index(request):
 def product_detail(request, pk):
     product = get_object_or_404(Product, pk=pk)
 
-    # "You may also like": up to 4 other products from the same category
     related_products = Product.objects.none()
     if product.category:
         related_products = Product.objects.filter(category=product.category).exclude(pk=product.pk)[:4]
