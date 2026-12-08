@@ -1,7 +1,8 @@
 from django.db import models
+from categories.models import Category
 
 
-class CurrencyChoice(models.Choices):
+class CurrencyChoice(models.TextChoices):
     som = 'Som'
     dollar = 'Dollar'
     euro = 'Euro'
@@ -14,6 +15,7 @@ class Product(models.Model):
     price = models.IntegerField(default=0, verbose_name="Цена")
     currency = models.CharField(max_length=25, choices=CurrencyChoice.choices, default=CurrencyChoice.som, verbose_name="Валюта")
     count = models.IntegerField(default=0, verbose_name="Количество")
+    category = models.ForeignKey(Category, on_delete=models.SET_NULL, related_name="product_category", null=True)
 
 
     def __str__(self):
