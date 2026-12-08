@@ -22,3 +22,10 @@ def add_to_cart(request, id):
     cart.append(id)
     request.session['cart'] = cart
     return redirect('cart')
+
+def remove_from_cart(request, id):
+    cart = request.session.get('cart', [])
+    while id in cart:
+        cart.remove(id)
+    request.session['cart'] = cart
+    return redirect('cart')

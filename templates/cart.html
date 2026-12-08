@@ -76,6 +76,7 @@
     <input type="text" value="{{ item.qty }}" readonly>
   </div>
   <span class="subtotal">{{ item.subtotal }} {{ item.product.currency }}</span>
+   <a href="{% url 'remove_from_cart' item.product.id %}" class="remove">✕</a>
 </article>
 {% empty %}
 <p>Корзина пуста</p>
