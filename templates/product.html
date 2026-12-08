@@ -1,16 +1,15 @@
-{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ product.title }} — Sprylo</title>
+  <title>Apple HomePod 2nd Gen Speaker — Sprylo</title>
   <meta name="description" content="The Apple HomePod 2nd Gen — spatial audio, room-sensing tech, the centrepiece of your smart home. Free shipping, 30-day returns." />
   <meta name="theme-color" content="#4F46E5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,32 +51,38 @@
 
   <main id="main">
     <div class="container">
-      <div class="crumbs" style="padding-top: var(--s5)"><a href="{% url 'index' %}">Home</a>{% if product.category %} <span class="sep">›</span> <a href="{% url 'category_detail' product.category.id %}">{{ product.category.title }}</a>{% endif %} <span class="sep">›</span> <span>{{ product.title }}</span></div>
+      <div class="crumbs" style="padding-top: var(--s5)"><a href="index.html">Home</a> <span class="sep">›</span> <a href="shop.html">Shop</a> <span class="sep">›</span> <span>Speakers</span></div>
 
       <section class="product-detail">
 
         <div class="gallery">
           <div class="gallery-thumbs">
-            {% if product.image %}<button class="is-active"><img src="{{ product.image.url }}" alt="" /></button>{% endif %}
+            <button class="is-active"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=200&q=80&auto=format&fit=crop" alt="" /></button>
+            <button><img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=200&q=80&auto=format&fit=crop" alt="" /></button>
+            <button><img src="https://images.unsplash.com/photo-1589003077984-894e133dabab?w=200&q=80&auto=format&fit=crop" alt="" /></button>
+            <button><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=200&q=80&auto=format&fit=crop" alt="" /></button>
+            <button><img src="https://images.unsplash.com/photo-1574920162043-b872873f19c8?w=200&q=80&auto=format&fit=crop" alt="" /></button>
           </div>
           <figure class="gallery-main">
-            {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.title }}" />{% endif %}
+            <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900&q=80&auto=format&fit=crop" alt="HomePod 2nd Gen speaker" />
           </figure>
         </div>
 
         <div class="pdp-info">
-          <span class="pdp-cat">{{ product.category.title|default:"Без категории" }}</span>
-          <h1>{{ product.title }}</h1>
+          <span class="pdp-cat">⚡ Audio · Featured</span>
+          <h1>Apple HomePod 2nd Gen Speaker</h1>
           <div class="rating-row">
             <span style="color: var(--amber); font-size: 16px">★★★★★</span>
             <span>4.9 / 5 · 312 reviews</span>
             <span style="color: var(--rule-strong)">|</span>
-            <span style="color: var(--emerald); display:inline-flex; align-items:center; gap:6px"><span style="width:6px;height:6px;background:var(--emerald);border-radius:999px;display:inline-block"></span> In stock · {{ product.count }} items</span>
+            <span style="color: var(--emerald); display:inline-flex; align-items:center; gap:6px"><span style="width:6px;height:6px;background:var(--emerald);border-radius:999px;display:inline-block"></span> In stock · 22 items</span>
           </div>
-          <p class="desc">{{ product.description|linebreaksbr }}</p>
+          <p class="desc">Spatial audio, room-sensing tech, and the centrepiece of your Apple ecosystem. Built-in S7 chip, dynamic computational audio, and seamless handoff from iPhone. The new HomePod is designed to disappear into your room and fill it with sound.</p>
 
           <div class="price-row">
-            <span class="now">{{ product.price }} {{ product.currency }}</span>
+            <span class="now">$280</span>
+            <span class="was">$320</span>
+            <span class="save">Save 12%</span>
           </div>
 
           <div class="option-block">
@@ -273,6 +278,6 @@
     </div>
   </footer>
 
-  <script src="{% static 'assets/js/main.js' %}" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
