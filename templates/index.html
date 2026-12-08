@@ -264,7 +264,7 @@
             <div class="stock">Out of stock</div>
             {% endif %}
             <a href="product.html" class="name">{{ product.title }}</a>
-            <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
+            <div class="price"><span class="now">{{ product.price }} {{ product.get_currency_display }}</span></div>
             <a href="cart.html" class="btn">Order now →</a>
           </article>
           {% empty %}
