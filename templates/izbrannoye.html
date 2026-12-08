@@ -1,0 +1,103 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Избранное — Sprylo</title>
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <div class="utility">
+    <div class="container">
+      <span class="promo"><span class="tag">SALE</span> Бесплатная доставка при заказе от $50</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="{% url 'index' %}" class="brand"><span class="brand-mark">S</span> Sprylo</a>
+      <div class="icon-row">
+        <a href="{% url 'favorites' %}" class="icon-btn" aria-label="Избранное">
+          ♡
+        </a>
+        <a href="{% url 'cart' %}" class="icon-btn" aria-label="Корзина">
+          Корзина
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Основная навигация">
+    <div class="container">
+      <div class="main-nav">
+        <a href="{% url 'index' %}">Главная</a>
+        <a href="{% url 'favorites' %}" aria-current="page">Избранное</a>
+        <a href="{% url 'cart' %}">Корзина</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <div class="crumbs"><a href="{% url 'index' %}">Главная</a> <span class="sep">›</span> <span>Избранное</span></div>
+        <h1>Избранное</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="products">
+          {% for product in favorite_products %}
+          <article class="product-card">
+            <div class="img-wrap">
+              {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.title }}" />
+              {% endif %}
+            </div>
+            <a href="{% url 'product_detail' product.pk %}" class="name">{{ product.title }}</a>
+            <div class="price">
+              <span class="now">{{ product.price }} {{ product.currency }}</span>
+            </div>
+            <a href="{% url 'product_detail' product.pk %}" class="btn">Открыть товар</a>
+            <form method="post" action="{% url 'remove_from_favorites' product.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn--ghost">Удалить из избранного</button>
+            </form>
+          </article>
+          {% empty %}
+          <p>В избранном пока нет товаров.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="mark"><span class="brand-mark">S</span> Sprylo</div>
+          <p>Магазин техники и гаджетов.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li><a href="{% url 'favorites' %}">Избранное</a></li>
+            <li><a href="{% url 'cart' %}">Корзина</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sprylo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'assets/js/main.js' %}" defer></script>
+</body>
+</html>
