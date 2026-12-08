@@ -1,8 +1,8 @@
 from django.urls import path
-from .views import index, products_detail
+from .views import index, product_detail
 
 
 urlpatterns = [
     path('', index, name='index'),
-    path('product/<int:id>/', products_detail, name='product_detail'),
+    path('product/<int:pk>/', product_detail, name='product_detail'),
 ]

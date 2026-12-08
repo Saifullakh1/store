@@ -1,6 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from .models import Product, Category
-from django.shortcuts import render, get_object_or_404
+
 
 def index(request):
     products = Product.objects.all()
@@ -8,8 +8,14 @@ def index(request):
     return render(request, 'index.html', {'products': products, 'categories': categories})
 
 
-def products_detail(request, id):
-    product = get_object_or_404(Product, id=id)
-    return render(request, 'product.html', {'product': product})
+def product_detail(request, pk):
+    product = get_object_or_404(Product, pk=pk)
 
+    related_products = Product.objects.none()
+    if product.category:
+        related_products = Product.objects.filter(category=product.category).exclude(pk=product.pk)[:4]
 
+    return render(request, 'product.html', {
+        'product': product,
+        'related_products': related_products,
+    })

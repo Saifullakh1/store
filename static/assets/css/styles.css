@@ -1324,3 +1324,18 @@ input, select, textarea { font: inherit; color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Category links in the shop sidebar (shop.html) */
+.filter-block .cat-link {
+  display: flex; align-items: center; gap: var(--s2);
+  padding: 6px 0;
+  font-size: var(--text-sm);
+  color: var(--fg-soft);
+}
+.filter-block .cat-link:hover,
+.filter-block .cat-link.is-active { color: var(--indigo); font-weight: 600; }
+.filter-block .cat-link .ct {
+  margin-left: auto;
+  font-family: var(--ff-mono); font-size: 11px;
+  color: var(--ink-faint);
+}
