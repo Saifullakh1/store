@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="en">
 
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,10 +11,12 @@
     content="Sprylo is a free modern HTML template for tech and electronics stores — multi-color bento hero, indigo primary palette, Plus Jakarta + Outfit + Roboto Mono pair, 5 fully responsive pages, no framework, no build step." />
   <meta name="theme-color" content="#4F46E5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
+
+<link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
 </head>
 
 <body>
@@ -45,37 +48,22 @@
       <form class="search" role="search" onsubmit="event.preventDefault();">
         <input type="text" placeholder="Search for products, brands, categories…" aria-label="Search the store" />
         <button type="submit" aria-label="Search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M21 21l-4.3-4.3" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </button>
       </form>
 
       <div class="icon-row">
         <a href="#" class="icon-btn" aria-label="Account">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4 4-7 8-7s8 3 8 7" />
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
         </a>
-        <a href="#" class="icon-btn" aria-label="Wishlist">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-          </svg>
-          <span class="count">3</span>
-        </a>
+        <a href="{% url 'favourites' %}" class="icon-btn" aria-label="Wishlist">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+  </svg>
+  <span class="count">{{ favourite_ids|length }}</span>
+</a>
         <a href="cart.html" class="icon-btn icon-btn--cart" aria-label="Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z" />
-            <path d="M4 7h16" />
-            <path d="M16 11a4 4 0 0 1-8 0" />
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg>
           <span class="count">2</span>
         </a>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">≡</button>
@@ -87,12 +75,7 @@
   <nav class="nav-bar" aria-label="Primary">
     <div class="container">
       <a href="shop.html" class="all-cats">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-          stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         All Categories
       </a>
       <div class="main-nav">
@@ -131,96 +114,65 @@
             <div class="sparkle"></div>
             <div>
               <span class="eyebrow">⚡ Audio &middot; Featured</span>
-              <h2>Apple HomePod<br />2nd Gen Speaker</h2>
-              <p>Apple ecosystem with high-quality audio playback while serving as a hub for controlling smart home
-                devices. Spatial audio, room-sensing tech.</p>
+              <h2>Apple HomePod<br/>2nd Gen Speaker</h2>
+              <p>Apple ecosystem with high-quality audio playback while serving as a hub for controlling smart home devices. Spatial audio, room-sensing tech.</p>
               <a href="product.html" class="btn btn--paper">Shop Now
-                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
               <div class="dots"><span class="active"></span><span></span><span></span></div>
             </div>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900&q=80&auto=format&fit=crop"
-              alt="HomePod speaker" />
+            <img class="product" src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900&q=80&auto=format&fit=crop" alt="HomePod speaker" />
           </article>
 
           <article class="bento-card bento-card--purple">
             <div class="sparkle"></div>
             <span class="eyebrow">Wearables</span>
-            <h3 style="font-size:var(--text-xl); line-height:1.15">Explore<br />Apple Watch</h3>
+            <h3 style="font-size:var(--text-xl); line-height:1.15">Explore<br/>Apple Watch</h3>
             <a href="product.html" class="shop-now">Shop Now
-              <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
+              <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80&auto=format&fit=crop"
-              alt="Apple Watch" />
+            <img class="product" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80&auto=format&fit=crop" alt="Apple Watch" />
           </article>
 
           <article class="bento-card bento-card--teal">
             <div class="sparkle"></div>
             <span class="eyebrow">Latest Phones</span>
-            <h3 style="font-size:var(--text-xl); line-height:1.15">Galaxy S24<br />Ultra · 5G</h3>
+            <h3 style="font-size:var(--text-xl); line-height:1.15">Galaxy S24<br/>Ultra · 5G</h3>
             <a href="product.html" class="shop-now">Shop Now
-              <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
+              <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80&auto=format&fit=crop"
-              alt="Samsung Galaxy phone" />
+            <img class="product" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80&auto=format&fit=crop" alt="Samsung Galaxy phone" />
           </article>
 
           <div class="bento-row">
             <article class="bento-card bento-card--orange">
               <div class="sparkle"></div>
               <span class="eyebrow">Cameras</span>
-              <h3 style="font-size:var(--text-lg); line-height:1.2">Samsung<br />Gear Camera</h3>
+              <h3 style="font-size:var(--text-lg); line-height:1.2">Samsung<br/>Gear Camera</h3>
               <a href="product.html" class="shop-now">Shop Now
-                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
+                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
-              <img class="product"
-                src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=500&q=80&auto=format&fit=crop"
-                alt="Camera" />
+              <img class="product" src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=500&q=80&auto=format&fit=crop" alt="Camera" />
             </article>
 
             <article class="bento-card bento-card--green">
               <div class="sparkle"></div>
               <span class="eyebrow">Audio</span>
-              <h3 style="font-size:var(--text-lg); line-height:1.2">Beats<br />Studio Buds</h3>
+              <h3 style="font-size:var(--text-lg); line-height:1.2">Beats<br/>Studio Buds</h3>
               <a href="product.html" class="shop-now">Shop Now
-                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
+                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
-              <img class="product"
-                src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&q=80&auto=format&fit=crop"
-                alt="Earbuds" />
+              <img class="product" src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&q=80&auto=format&fit=crop" alt="Earbuds" />
             </article>
 
             <article class="bento-card bento-card--black">
               <div class="sparkle"></div>
               <span class="eyebrow">DSLR</span>
-              <h3 style="font-size:var(--text-lg); line-height:1.2">Hero Camera<br />X-Series</h3>
+              <h3 style="font-size:var(--text-lg); line-height:1.2">Hero Camera<br/>X-Series</h3>
               <a href="product.html" class="shop-now">Shop Now
-                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
+                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
-              <img class="product"
-                src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500&q=80&auto=format&fit=crop"
-                alt="DSLR camera" />
+              <img class="product" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500&q=80&auto=format&fit=crop" alt="DSLR camera" />
             </article>
           </div>
 
@@ -234,10 +186,7 @@
         <div class="section-head">
           <h2>Trending Products</h2>
           <a href="shop.html" class="view-all">View all
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-              <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
 
@@ -251,26 +200,38 @@
 
         <div class="products">
           {% for product in products %}
-          <article class="product-card">
-            <div class="img-wrap">
-              <button class="wishlist" aria-label="Wishlist">♡</button>
-              {% if product.image %}
-              <img src="{{ product.image.url }}" alt="{{ product.title }}" />
-              {% endif %}
-            </div>
-            {% if product.count > 0 %}
-            <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
-            {% else %}
-            <div class="stock">Out of stock</div>
-            {% endif %}
-            <a href="product.html" class="name">{{ product.title }}</a>
-            <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
+            <article class="product-card">
+              <div class="img-wrap">
+                <span class="badge">New</span>
+                <form method="post" action="{% url 'toggle_favourite' product.id %}" style="display: inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="wishlist" aria-label="Wishlist">
+                      {% if product.id in favourite_ids %}
+                          ♥
+                      {% else %}
+                          ♡
+                      {% endif %}
+                  </button>
+                </form>
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.title }}" />
+                {% else %}
+                  <img src="https://unsplash.com" alt="{{ product.title }}" />
+                {% endif %}
+              </div>
+              <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
+              <a href="#" class="name">{{ product.title }}</a>
+              <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
+              <p style="font-size: 13px; color: #666; margin: 4px 0;">{{ product.description|truncatewords:10 }}</p>
+              <a href="{% url 'pr_deta' product.id %}" class="btn">
+    Order now →
+</a>
+            </article>
           {% empty %}
-          <p>Товаров пока нет</p>
+            <p>Товаров пока нет. Добавьте их через админ-панель.</p>
           {% endfor %}
         </div>
+
       </div>
     </section>
 
@@ -280,29 +241,19 @@
         <div class="discount-row">
           <article class="discount-card discount-card--watch">
             <span class="meta">THIS WEEK ONLY</span>
-            <h3>Mega Discounts<br /><span class="pct">50% Off</span></h3>
+            <h3>Mega Discounts<br/><span class="pct">50% Off</span></h3>
             <a href="shop.html" class="shop-now">Shop Now
-              <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&q=80&auto=format&fit=crop"
-              alt="Smart watch" />
+            <img class="product" src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&q=80&auto=format&fit=crop" alt="Smart watch" />
           </article>
           <article class="discount-card discount-card--airpods">
             <span class="meta">LIMITED EDITION</span>
-            <h3>Studio Buds Pro<br /><span class="pct">30% Off</span></h3>
+            <h3>Studio Buds Pro<br/><span class="pct">30% Off</span></h3>
             <a href="shop.html" class="shop-now">Shop Now
-              <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80&auto=format&fit=crop"
-              alt="Earbuds" />
+            <img class="product" src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80&auto=format&fit=crop" alt="Earbuds" />
           </article>
         </div>
       </div>
@@ -314,45 +265,32 @@
         <div class="section-head">
           <h2>Shop by category</h2>
           <a href="shop.html" class="view-all">View all products
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-              <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
         <div class="cats-grid">
           <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div class="name">Watch</div>
             <div class="count">28 Products</div>
           </a>
           <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div class="name">Camera</div>
             <div class="count">42 Products</div>
           </a>
           <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div class="name">Smart Phone</div>
             <div class="count">76 Products</div>
           </a>
           <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div class="name">Accessories</div>
             <div class="count">112 Products</div>
           </a>
           <a href="shop.html" class="cat-tile">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div class="name">Smart Buds</div>
             <div class="count">35 Products</div>
           </a>
@@ -366,17 +304,12 @@
         <div class="section-head">
           <h2>Just for you</h2>
           <a href="shop.html" class="view-all">More picks
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-              <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
         <div class="compact-row">
           <article class="compact-card">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div>
               <div class="stock">IN STOCK · 12</div>
               <div class="name">Apple Airpods V57</div>
@@ -385,9 +318,7 @@
             </div>
           </article>
           <article class="compact-card">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div>
               <div class="stock">IN STOCK · 8</div>
               <div class="name">Apple MacBook Pro</div>
@@ -396,9 +327,7 @@
             </div>
           </article>
           <article class="compact-card">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div>
               <div class="stock">IN STOCK · 24</div>
               <div class="name">Power Wired Controller</div>
@@ -407,9 +336,7 @@
             </div>
           </article>
           <article class="compact-card">
-            <div class="pic"><img
-                src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=300&q=80&auto=format&fit=crop"
-                alt="" /></div>
+            <div class="pic"><img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=300&q=80&auto=format&fit=crop" alt="" /></div>
             <div>
               <div class="stock">IN STOCK · 36</div>
               <div class="name">Gaming Mouse Pro</div>
@@ -442,11 +369,9 @@
           <div class="newsletter-grid">
             <div>
               <h2>Get <strong>20% Off</strong> your first order — straight to your inbox.</h2>
-              <p>Drop your email and we'll send a one-time discount, plus first-look offers on the gear we just got in.
-                Unsubscribe anytime.</p>
+              <p>Drop your email and we'll send a one-time discount, plus first-look offers on the gear we just got in. Unsubscribe anytime.</p>
             </div>
-            <form class="newsletter-form"
-              onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓';">
+            <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓';">
               <input type="email" required placeholder="Enter your email" aria-label="Email address" />
               <button class="btn" type="submit">Subscribe →</button>
             </form>
@@ -463,8 +388,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="mark"><span class="brand-mark">S</span> Sprylo</div>
-          <p>Modern tech &amp; gadgets — straight from the makers, shipped fast, supported well. Since 2018, we've moved
-            over 400,000 boxes.</p>
+          <p>Modern tech &amp; gadgets — straight from the makers, shipped fast, supported well. Since 2018, we've moved over 400,000 boxes.</p>
           <div class="socials" style="margin-top:var(--s4)">
             <a href="#" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -539,5 +463,6 @@
 
   <script src="{% static 'assets/js/main.js' %}" defer></script>
 </body>
+
 
 </html>

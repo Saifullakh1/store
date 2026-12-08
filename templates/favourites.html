@@ -1,0 +1,52 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | Sprylo</title>
+
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+</head>
+<body>
+
+    <main class="section">
+        <div class="container">
+
+            <div class="section-head">
+                <h2>My Wishlist</h2>
+                <a href="{% url 'index' %}" class="view-all">Back to shop</a>
+            </div>
+
+            <div class="products">
+                {% for product in products %}
+                    <article class="product-card">
+
+                        <div class="img-wrap">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                            {% endif %}
+                        </div>
+
+                        <a href="{% url 'pr_deta' product.id %}" class="name">
+                            {{ product.title }}
+                        </a>
+
+                        <div class="price">
+                            <span class="now">
+                                {{ product.price }} {{ product.currency }}
+                            </span>
+                        </div>
+
+                    </article>
+                {% empty %}
+                    <p>Your wishlist is empty.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
