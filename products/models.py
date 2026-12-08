@@ -26,3 +26,17 @@ class Product(models.Model):
         verbose_name = 'Продукт'
         verbose_name_plural = 'Продукты'
 
+
+
+class Favorite(models.Model):
+    product = models.ForeignKey('Product', on_delete=models.CASCADE, related_name='favorites')
+
+    def __str__(self):
+        return f'Fav{self.product}'
+
+class CartItem(models.Model):
+    product = models.ForeignKey('Product', on_delete=models.CASCADE, related_name='cart_items')
+    quantity = models.PositiveIntegerField(default=1)
+
+    def __str__(self):
+        return f'{self.product} x{self.quantity}'
