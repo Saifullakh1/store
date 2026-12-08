@@ -101,7 +101,7 @@
             </div>
             <a href="{% url 'add_to_cart' product.id %}" class="btn btn--indigo" style="flex:1; min-width:160px">Add to cart →</a>
             <a href="cart.html" class="btn btn--ink">Buy now</a>
-            <button class="icon-btn" aria-label="Add to wishlist" style="background: var(--bg)">♡</button>
+            <a href="{% url 'add_to_wishlist' product.id %}" class="icon-btn" aria-label="Add to wishlist" style="background: var(--bg)">♡</a>
           </div>
 
           <div class="pdp-features">
