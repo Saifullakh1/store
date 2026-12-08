@@ -19,8 +19,20 @@
     if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) setDrawer(false);
   });
 
-  // Category tabs (just visual switch)
+// Category tabs
   document.querySelectorAll('.tabs').forEach((tablist) => {
+    const section = tablist.closest('.section');
+    const cards = section ? section.querySelectorAll('.products .product-card') : [];
+
+    function filterByTab(tab) {
+      const selected = (tab.dataset.category || tab.textContent).trim().toLowerCase();
+      cards.forEach((card) => {
+        const cardCat = (card.dataset.category || '').trim().toLowerCase();
+        const show = !selected || selected === 'all' || cardCat === selected;
+        card.style.display = show ? '' : 'none';
+      });
+    }
+
     tablist.querySelectorAll('.tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         tablist.querySelectorAll('.tab').forEach((t) => {
@@ -29,10 +41,13 @@
         });
         tab.classList.add('is-active');
         tab.setAttribute('aria-selected', 'true');
+        filterByTab(tab);
       });
     });
-  });
 
+    const initialActive = tablist.querySelector('.tab.is-active');
+    if (initialActive) filterByTab(initialActive);
+  });
   // Product gallery thumbnails
   const thumbs = document.querySelectorAll('.gallery-thumbs button');
   const mainImg = document.querySelector('.gallery-main img');

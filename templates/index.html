@@ -242,16 +242,17 @@
         </div>
 
         <div class="tabs" role="tablist">
-          <button class="tab is-active" role="tab" aria-selected="true">Mobile</button>
-          <button class="tab" role="tab">Watch</button>
-          <button class="tab" role="tab">Camera</button>
-          <button class="tab" role="tab">Accessories</button>
-          <button class="tab" role="tab">Speaker</button>
+          <button class="tab is-active" role="tab" aria-selected="true" data-category="all">All</button>
+          {% for category in categories %}
+            <button class="tab" role="tab" aria-selected="false" data-category="{{ category.title|lower }}">
+              {{ category.title }}
+            </button>
+          {% endfor %}
         </div>
 
         <div class="products">
           {% for product in products %}
-          <article class="product-card">
+          <article class="product-card" data-category="{{ product.category.title|default:''|lower }}">
             <div class="img-wrap">
               <button class="wishlist" aria-label="Wishlist">♡</button>
               {% if product.image %}
@@ -264,6 +265,9 @@
             <div class="stock">Out of stock</div>
             {% endif %}
             <a href="product.html" class="name">{{ product.title }}</a>
+            {% if product.category %}
+            <div class="cat">{{ product.category.title }}</div>
+            {% endif %}
             <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
             <a href="cart.html" class="btn">Order now →</a>
           </article>
