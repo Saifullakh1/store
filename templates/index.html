@@ -255,7 +255,7 @@
             <div class="img-wrap">
               <button class="wishlist" aria-label="Wishlist">♡</button>
               {% if product.image %}
-              <img src="{{ product.image.url }}" alt="{{ product.title }}" />
+              <a href="{% url 'product_detail' product.id %}"><img src="{{ product.image.url }}" alt="{{ product.title }}" /></a>
               {% endif %}
             </div>
             {% if product.count > 0 %}
@@ -263,7 +263,7 @@
             {% else %}
             <div class="stock">Out of stock</div>
             {% endif %}
-            <a href="product.html" class="name">{{ product.title }}</a>
+            <a href="{% url 'product_detail' product.id %}" class="name">{{ product.title }}</a>
             <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
             <a href="cart.html" class="btn">Order now →</a>
           </article>
@@ -322,7 +322,7 @@
         </div>
         <div class="cats-grid">
           {% for category in categories %}
-            <a href="shop.html" class="cat-tile">
+            <a href="{% url 'category_detail' category.id %}" class="cat-tile">
               <div class="pic"><img
                   src="{{ category.image.url }}"
                   alt="" /></div>
