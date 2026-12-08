@@ -1,15 +1,16 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Apple HomePod 2nd Gen Speaker — Sprylo</title>
+  <title>{{ product.title }} — Sprylo</title>
   <meta name="description" content="The Apple HomePod 2nd Gen — spatial audio, room-sensing tech, the centrepiece of your smart home. Free shipping, 30-day returns." />
   <meta name="theme-color" content="#4F46E5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,38 +52,30 @@
 
   <main id="main">
     <div class="container">
-      <div class="crumbs" style="padding-top: var(--s5)"><a href="index.html">Home</a> <span class="sep">›</span> <a href="shop.html">Shop</a> <span class="sep">›</span> <span>Speakers</span></div>
+      <div class="crumbs" style="padding-top: var(--s5)"><a href="{% url 'index' %}">Home</a> <span class="sep">›</span> {% if product.category %}<a href="{% url 'category_detail' product.category.id %}">{{ product.category.title }}</a> <span class="sep">›</span> {% endif %}<span>{{ product.title }}</span></div>
 
       <section class="product-detail">
 
         <div class="gallery">
-          <div class="gallery-thumbs">
-            <button class="is-active"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=200&q=80&auto=format&fit=crop" alt="" /></button>
-            <button><img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=200&q=80&auto=format&fit=crop" alt="" /></button>
-            <button><img src="https://images.unsplash.com/photo-1589003077984-894e133dabab?w=200&q=80&auto=format&fit=crop" alt="" /></button>
-            <button><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=200&q=80&auto=format&fit=crop" alt="" /></button>
-            <button><img src="https://images.unsplash.com/photo-1574920162043-b872873f19c8?w=200&q=80&auto=format&fit=crop" alt="" /></button>
-          </div>
           <figure class="gallery-main">
-            <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900&q=80&auto=format&fit=crop" alt="HomePod 2nd Gen speaker" />
+            {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.title }}" />{% endif %}
           </figure>
         </div>
 
         <div class="pdp-info">
-          <span class="pdp-cat">⚡ Audio · Featured</span>
-          <h1>Apple HomePod 2nd Gen Speaker</h1>
+          <span class="pdp-cat">{{ product.category.title|default:"Без категории" }}</span>
+          <h1>{{ product.title }}</h1>
           <div class="rating-row">
-            <span style="color: var(--amber); font-size: 16px">★★★★★</span>
-            <span>4.9 / 5 · 312 reviews</span>
-            <span style="color: var(--rule-strong)">|</span>
-            <span style="color: var(--emerald); display:inline-flex; align-items:center; gap:6px"><span style="width:6px;height:6px;background:var(--emerald);border-radius:999px;display:inline-block"></span> In stock · 22 items</span>
+            {% if product.count > 0 %}
+            <span style="color: var(--emerald); display:inline-flex; align-items:center; gap:6px"><span style="width:6px;height:6px;background:var(--emerald);border-radius:999px;display:inline-block"></span> In stock · {{ product.count }} items</span>
+            {% else %}
+            <span>Out of stock</span>
+            {% endif %}
           </div>
-          <p class="desc">Spatial audio, room-sensing tech, and the centrepiece of your Apple ecosystem. Built-in S7 chip, dynamic computational audio, and seamless handoff from iPhone. The new HomePod is designed to disappear into your room and fill it with sound.</p>
+          <p class="desc">{{ product.description|linebreaksbr }}</p>
 
           <div class="price-row">
-            <span class="now">$280</span>
-            <span class="was">$320</span>
-            <span class="save">Save 12%</span>
+            <span class="now">{{ product.price }} {{ product.currency }}</span>
           </div>
 
           <div class="option-block">
@@ -201,46 +194,17 @@
           <a href="shop.html" class="view-all">All products →</a>
         </div>
         <div class="products">
+          {% for item in related_products %}
           <article class="product-card">
-            <div class="img-wrap"><button class="wishlist">♡</button><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&q=80&auto=format&fit=crop" alt="" /></div>
-            <div class="stock"><span class="dot"></span>In stock · 67 items</div>
-            <a href="product.html" class="name">Beats Studio Buds Pro</a>
-            <div class="price"><span class="now">$280</span></div>
-            <div class="stars">★★★★☆ <span class="count">(312)</span></div>
+            <div class="img-wrap"><button class="wishlist">♡</button>{% if item.image %}<a href="{% url 'product_detail' item.id %}"><img src="{{ item.image.url }}" alt="{{ item.title }}" /></a>{% endif %}</div>
+            <div class="stock"><span class="dot"></span>In stock · {{ item.count }} items</div>
+            <a href="{% url 'product_detail' item.id %}" class="name">{{ item.title }}</a>
+            <div class="price"><span class="now">{{ item.price }} {{ item.currency }}</span></div>
             <a href="cart.html" class="btn">Order now →</a>
           </article>
-          <article class="product-card">
-            <div class="img-wrap"><span class="badge">New</span><button class="wishlist">♡</button><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80&auto=format&fit=crop" alt="" /></div>
-            <div class="stock"><span class="dot"></span>In stock · 41 items</div>
-            <a href="product.html" class="name">Apple Watch Series 9</a>
-            <div class="price"><span class="now">$680</span></div>
-            <div class="stars">★★★★★ <span class="count">(245)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
-          <article class="product-card">
-            <div class="img-wrap"><button class="wishlist">♡</button><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80&auto=format&fit=crop" alt="" /></div>
-            <div class="stock"><span class="dot"></span>In stock · 12 items</div>
-            <a href="product.html" class="name">Apple AirPods V57</a>
-            <div class="price"><span class="now">$680</span></div>
-            <div class="stars">★★★★★ <span class="count">(124)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
-          <article class="product-card">
-            <div class="img-wrap"><span class="badge badge--sale">Sale</span><button class="wishlist">♡</button><img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=500&q=80&auto=format&fit=crop" alt="" /></div>
-            <div class="stock"><span class="dot"></span>In stock · 24 items</div>
-            <a href="product.html" class="name">Samsung S21 Ultra</a>
-            <div class="price"><span class="now">$2,580</span><span class="was">$2,780</span></div>
-            <div class="stars">★★★★★ <span class="count">(212)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
-          <article class="product-card">
-            <div class="img-wrap"><button class="wishlist">♡</button><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500&q=80&auto=format&fit=crop" alt="" /></div>
-            <div class="stock"><span class="dot"></span>In stock · 24 items</div>
-            <a href="product.html" class="name">Canon EOS R7 DSLR</a>
-            <div class="price"><span class="now">$1,920</span></div>
-            <div class="stars">★★★★☆ <span class="count">(67)</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
+          {% empty %}
+          <p>Похожих товаров пока нет</p>
+          {% endfor %}
         </div>
       </section>
 
@@ -278,6 +242,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="{% static 'assets/js/main.js' %}" defer></script>
 </body>
 </html>
