@@ -42,7 +42,8 @@ INSTALLED_APPS = [
 
     # apps
     'products',
-    'categories'
+    'categories',
+    'cart',
 ]
 
 MIDDLEWARE = [
