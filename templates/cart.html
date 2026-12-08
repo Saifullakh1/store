@@ -1,15 +1,16 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cart — Sprylo</title>
+  <title>{{ title }} — Sprylo</title>
   <meta name="description" content="Your Sprylo shopping cart — review items, apply a promo code, and proceed to secure checkout." />
   <meta name="theme-color" content="#4F46E5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,8 +26,8 @@
       </form>
       <div class="icon-row">
         <a href="#" class="icon-btn" aria-label="Account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></a>
-        <a href="#" class="icon-btn" aria-label="Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count">3</span></a>
-        <a href="cart.html" class="icon-btn icon-btn--cart" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg><span class="count">3</span></a>
+        <a href="{% url 'wishlist' %}" class="icon-btn" aria-label="Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count">{{ wishlist_count }}</span></a>
+        <a href="{% url 'cart' %}" class="icon-btn icon-btn--cart" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg><span class="count">{{ cart_count }}</span></a>
         <button class="nav-toggle" aria-label="Open menu">≡</button>
       </div>
     </div>
@@ -53,9 +54,9 @@
 
     <section class="page-head">
       <div class="container">
-        <div class="crumbs"><a href="index.html">Home</a> <span class="sep">›</span> <span>Shopping cart</span></div>
-        <h1>Your cart</h1>
-        <p>3 items · ready to ship. Free delivery on this order. Estimated arrival 21 – 23 May.</p>
+        <div class="crumbs"><a href="{% url 'index' %}">Home</a> <span class="sep">›</span> <span>{{ title }}</span></div>
+        <h1>{{ title }}</h1>
+        <p>Товаров: {{ items|length }}</p>
       </div>
     </section>
 
@@ -65,55 +66,33 @@
 
           <div>
             <div class="cart-list">
+              {% for item in items %}
               <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=200&q=80&auto=format&fit=crop" alt="" /></div>
+                <div class="pic">{% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" />{% endif %}</div>
                 <div class="info">
-                  <div class="name">Apple HomePod 2nd Gen Speaker</div>
-                  <div class="variant">White · Stereo pair · No AppleCare</div>
+                  <div class="name"><a href="{% url 'product_detail' item.product.pk %}">{{ item.product.title }}</a></div>
+                  <div class="variant">{{ item.product.price }} {{ item.product.currency }} × {{ item.quantity }}</div>
                 </div>
                 <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
-                  <input type="text" value="1" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
+                  <input type="text" value="{{ item.quantity }}" aria-label="Quantity" readonly />
                 </div>
-                <span class="subtotal">$280</span>
-                <button class="remove" aria-label="Remove">✕</button>
+                <span class="subtotal">{{ item.subtotal }} {{ item.product.currency }}</span>
+                {% if kind == 'cart' %}
+                <form method="post" action="{% url 'remove_from_cart' item.product.pk %}">
+                {% else %}
+                <form method="post" action="{% url 'remove_from_wishlist' item.product.pk %}">
+                {% endif %}
+                  {% csrf_token %}
+                  <button type="submit" class="remove" aria-label="Remove">✕</button>
+                </form>
               </article>
-
-              <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80&auto=format&fit=crop" alt="" /></div>
-                <div class="info">
-                  <div class="name">Apple Watch Series 9</div>
-                  <div class="variant">41mm · Midnight aluminum · Sport band M/L</div>
-                </div>
-                <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
-                  <input type="text" value="1" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
-                </div>
-                <span class="subtotal">$680</span>
-                <button class="remove" aria-label="Remove">✕</button>
-              </article>
-
-              <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=200&q=80&auto=format&fit=crop" alt="" /></div>
-                <div class="info">
-                  <div class="name">Beats Studio Buds Pro</div>
-                  <div class="variant">Black · Active noise cancelling</div>
-                </div>
-                <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
-                  <input type="text" value="2" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
-                </div>
-                <span class="subtotal">$560</span>
-                <button class="remove" aria-label="Remove">✕</button>
-              </article>
+              {% empty %}
+              <p>Здесь пока пусто. Добавьте товары на странице товара.</p>
+              {% endfor %}
             </div>
 
             <div style="margin-top: var(--s5); display: flex; gap: var(--s3); flex-wrap: wrap">
-              <a href="shop.html" class="btn btn--ghost">← Continue shopping</a>
-              <button class="btn btn--ghost">Update cart</button>
+              <a href="{% url 'index' %}" class="btn btn--ghost">← Continue shopping</a>
             </div>
 
             <div style="margin-top: var(--s7); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); padding: var(--s5); background: var(--bg); border-radius: var(--r)">
@@ -149,12 +128,10 @@
               <button>Apply</button>
             </div>
 
-            <div class="cart-line"><span>Subtotal · 3 items</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">$1,520.00</span></div>
+            <div class="cart-line"><span>Товаров · {{ items|length }}</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">{{ total }}</span></div>
             <div class="cart-line"><span>Shipping</span><span style="color: var(--emerald); font-weight: 600">Free</span></div>
-            <div class="cart-line"><span>Estimated tax</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">$121.60</span></div>
-            <div class="cart-line"><span>Promo · WELCOME20</span><span style="color: var(--rose); font-family:var(--ff-display); font-weight:600">−$56.00</span></div>
 
-            <div class="cart-line is-total"><span>Total</span><span>$1,585.60</span></div>
+            <div class="cart-line is-total"><span>Total</span><span>{{ total }}</span></div>
 
             <a href="#" class="btn btn--indigo btn--block">Proceed to checkout →</a>
 
@@ -206,6 +183,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="{% static 'assets/js/main.js' %}" defer></script>
 </body>
 </html>
