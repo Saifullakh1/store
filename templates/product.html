@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}?v=2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,8 +26,8 @@
       </form>
       <div class="icon-row">
         <a href="#" class="icon-btn" aria-label="Account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></a>
-        <a href="#" class="icon-btn" aria-label="Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count">3</span></a>
-        <a href="cart.html" class="icon-btn icon-btn--cart" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg><span class="count">2</span></a>
+        <a href="{% url 'favorites' %}" class="icon-btn" aria-label="Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>{% if favorites_count %}<span class="count">{{ favorites_count }}</span>{% endif %}</a>
+        <a href="{% url 'cart' %}" class="icon-btn icon-btn--cart" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg>{% if cart_count %}<span class="count">{{ cart_count }}</span>{% endif %}</a>
         <button class="nav-toggle" aria-label="Open menu">≡</button>
       </div>
     </div>
@@ -37,17 +37,17 @@
     <div class="container">
       <a href="shop.html" class="all-cats"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>All Categories</a>
       <div class="main-nav">
-        <a href="index.html">Home</a><a href="shop.html">Shop ▾</a>
+        <a href="{% url 'index' %}">Home</a><a href="shop.html">Shop ▾</a>
         <a href="product.html" aria-current="page">Products</a>
-        <a href="cart.html">Cart</a><a href="contact.html">Contact</a>
+        <a href="{% url 'cart' %}">Cart</a><a href="contact.html">Contact</a>
       </div>
       <span class="nav-cta">UP TO <strong>60% OFF</strong> ALL ITEMS</span>
     </div>
   </nav>
 
   <div class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head"><a href="index.html" class="brand"><span class="brand-mark">S</span> Sprylo</a><button class="drawer-close">Close ✕</button></div>
-    <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="product.html">Products</a><a href="cart.html">Cart</a><a href="contact.html">Contact</a>
+    <div class="drawer-head"><a href="{% url 'index' %}" class="brand"><span class="brand-mark">S</span> Sprylo</a><button class="drawer-close">Close ✕</button></div>
+    <a href="{% url 'index' %}">Home</a><a href="shop.html">Shop</a><a href="product.html">Products</a><a href="{% url 'cart' %}">Cart</a><a href="contact.html">Contact</a>
   </div>
 
   <main id="main">
@@ -93,15 +93,25 @@
             <span class="now">{{ product.price }} {{ product.currency }}</span>
           </div>
 
+          <form id="add-to-cart" method="post" action="{% url 'cart_add' product.id %}">{% csrf_token %}</form>
+          <form id="toggle-favorite" method="post" action="{% url 'favorite_toggle' product.id %}">{% csrf_token %}</form>
           <div class="pdp-cta">
+            {% if product.count > 0 %}
             <div class="qty">
               <button type="button" data-act="-" aria-label="Decrease">−</button>
-              <input type="text" value="1" inputmode="numeric" aria-label="Quantity" />
+              <input type="text" name="quantity" value="1" inputmode="numeric" aria-label="Quantity" form="add-to-cart" />
               <button type="button" data-act="+" aria-label="Increase">+</button>
             </div>
-            <a href="cart.html" class="btn btn--indigo" style="flex:1; min-width:160px">Add to cart →</a>
-            <a href="cart.html" class="btn btn--ink">Buy now</a>
-            <button class="icon-btn" aria-label="Add to wishlist" style="background: var(--bg)">♡</button>
+            <button type="submit" form="add-to-cart" class="btn btn--indigo" style="flex:1; min-width:160px">Add to cart →</button>
+            <button type="submit" form="add-to-cart" name="next" value="{% url 'cart' %}" class="btn btn--ink">Buy now</button>
+            {% else %}
+            <button type="button" class="btn btn--ink" style="flex:1" disabled>Out of stock</button>
+            {% endif %}
+            {% if product.id in favorite_ids %}
+            <button type="submit" form="toggle-favorite" class="icon-btn" aria-label="Remove from wishlist" style="background: var(--bg); color: var(--rose)">♥</button>
+            {% else %}
+            <button type="submit" form="toggle-favorite" class="icon-btn" aria-label="Add to wishlist" style="background: var(--bg)">♡</button>
+            {% endif %}
           </div>
 
           <div class="pdp-features">
@@ -133,20 +143,7 @@
         </div>
         <div class="products">
           {% for item in related_products %}
-          <article class="product-card">
-            <div class="img-wrap">
-              <button class="wishlist">♡</button>
-              {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" />{% endif %}
-            </div>
-            {% if item.count > 0 %}
-            <div class="stock"><span class="dot"></span>In stock · {{ item.count }} items</div>
-            {% else %}
-            <div class="stock">Out of stock</div>
-            {% endif %}
-            <a href="{% url 'product_detail' item.id %}" class="name">{{ item.title }}</a>
-            <div class="price"><span class="now">{{ item.price }} {{ item.currency }}</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
+          {% include 'includes/product_card.html' with product=item %}
           {% endfor %}
         </div>
       </section>

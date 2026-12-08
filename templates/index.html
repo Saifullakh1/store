@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}?v=2" />
 </head>
 
 <body>
@@ -35,7 +35,7 @@
 
   <header class="site-header">
     <div class="container">
-      <a href="index.html" class="brand">
+      <a href="{% url 'index' %}" class="brand">
         <span class="brand-mark">S</span>
         Sprylo
       </a>
@@ -59,22 +59,22 @@
             <path d="M4 21c0-4 4-7 8-7s8 3 8 7" />
           </svg>
         </a>
-        <a href="#" class="icon-btn" aria-label="Wishlist">
+        <a href="{% url 'favorites' %}" class="icon-btn" aria-label="Wishlist">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path
               d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
-          <span class="count">3</span>
+          {% if favorites_count %}<span class="count">{{ favorites_count }}</span>{% endif %}
         </a>
-        <a href="cart.html" class="icon-btn icon-btn--cart" aria-label="Cart">
+        <a href="{% url 'cart' %}" class="icon-btn icon-btn--cart" aria-label="Cart">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z" />
             <path d="M4 7h16" />
             <path d="M16 11a4 4 0 0 1-8 0" />
           </svg>
-          <span class="count">2</span>
+          {% if cart_count %}<span class="count">{{ cart_count }}</span>{% endif %}
         </a>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">≡</button>
       </div>
@@ -93,10 +93,10 @@
         All Categories
       </a>
       <div class="main-nav">
-        <a href="index.html" aria-current="page">Home</a>
+        <a href="{% url 'index' %}" aria-current="page">Home</a>
         <a href="shop.html">Shop ▾</a>
         <a href="product.html">Products</a>
-        <a href="cart.html">Cart</a>
+        <a href="{% url 'cart' %}">Cart</a>
         <a href="contact.html">Contact</a>
       </div>
       <span class="nav-cta">UP TO <strong>60% OFF</strong> ALL ITEMS</span>
@@ -105,15 +105,15 @@
 
   <div class="drawer" id="drawer" aria-hidden="true">
     <div class="drawer-head">
-      <a href="index.html" class="brand"><span class="brand-mark">S</span> Sprylo</a>
+      <a href="{% url 'index' %}" class="brand"><span class="brand-mark">S</span> Sprylo</a>
       <button class="drawer-close" aria-label="Close menu">Close ✕</button>
     </div>
-    <a href="index.html">Home</a>
+    <a href="{% url 'index' %}">Home</a>
     <a href="shop.html">Shop</a>
     <a href="product.html">Products</a>
-    <a href="cart.html">Cart</a>
+    <a href="{% url 'cart' %}">Cart</a>
     <a href="contact.html">Contact</a>
-    <a href="cart.html" class="btn btn--indigo" style="margin-top:var(--s5); justify-content:center">View cart →</a>
+    <a href="{% url 'cart' %}" class="btn btn--indigo" style="margin-top:var(--s5); justify-content:center">View cart →</a>
   </div>
 
   <main id="main">
@@ -245,22 +245,7 @@
 
         <div class="products">
           {% for product in products %}
-          <article class="product-card">
-            <div class="img-wrap">
-              <button class="wishlist" aria-label="Wishlist">♡</button>
-              {% if product.image %}
-              <img src="{{ product.image.url }}" alt="{{ product.title }}" />
-              {% endif %}
-            </div>
-            {% if product.count > 0 %}
-            <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
-            {% else %}
-            <div class="stock">Out of stock</div>
-            {% endif %}
-            <a href="{% url 'product_detail' product.id %}" class="name">{{ product.title }}</a>
-            <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
-            <a href="cart.html" class="btn">Order now →</a>
-          </article>
+          {% include 'includes/product_card.html' %}
           {% empty %}
           <p>Товаров пока нет</p>
           {% endfor %}
@@ -346,7 +331,7 @@
               <div class="stock">IN STOCK · 12</div>
               <div class="name">Apple Airpods V57</div>
               <div class="price">$680</div>
-              <a href="cart.html" class="btn">Order Now</a>
+              <a href="{% url 'cart' %}" class="btn">Order Now</a>
             </div>
           </article>
           <article class="compact-card">
@@ -357,7 +342,7 @@
               <div class="stock">IN STOCK · 8</div>
               <div class="name">Apple MacBook Pro</div>
               <div class="price">$2,780</div>
-              <a href="cart.html" class="btn">Order Now</a>
+              <a href="{% url 'cart' %}" class="btn">Order Now</a>
             </div>
           </article>
           <article class="compact-card">
@@ -368,7 +353,7 @@
               <div class="stock">IN STOCK · 24</div>
               <div class="name">Power Wired Controller</div>
               <div class="price">$190</div>
-              <a href="cart.html" class="btn">Order Now</a>
+              <a href="{% url 'cart' %}" class="btn">Order Now</a>
             </div>
           </article>
           <article class="compact-card">
@@ -379,7 +364,7 @@
               <div class="stock">IN STOCK · 36</div>
               <div class="name">Gaming Mouse Pro</div>
               <div class="price">$190</div>
-              <a href="cart.html" class="btn">Order Now</a>
+              <a href="{% url 'cart' %}" class="btn">Order Now</a>
             </div>
           </article>
         </div>

@@ -555,9 +555,13 @@ input, select, textarea { font: inherit; color: inherit; }
   box-shadow: var(--shadow-sm);
   color: var(--ink);
   opacity: 0; transition: opacity 200ms var(--ease), color 180ms var(--ease);
+  z-index: 2;
 }
-.product-card:hover .wishlist { opacity: 1; }
-.product-card .wishlist:hover { color: var(--rose); }
+.product-card:hover .wishlist,
+.product-card .wishlist:focus-visible { opacity: 1; }
+.product-card .wishlist:hover,
+.product-card .wishlist.is-active { color: var(--rose); }
+.product-card .wishlist.is-active { opacity: 1; }
 .product-card .stock {
   display: inline-flex; align-items: center; gap: 4px;
   font-family: var(--ff-mono); font-size: 11px;
@@ -571,19 +575,31 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 .product-card .name {
   font-family: var(--ff-display);
-  font-weight: 600; font-size: var(--text-sm);
+  font-weight: 600; font-size: var(--text-md);
   color: var(--ink);
-  margin-bottom: 4px;
-  line-height: 1.3;
+  margin-bottom: 6px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
+.product-card .name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.product-card:hover .name { color: var(--indigo); }
 .product-card .price {
   display: flex; align-items: baseline; gap: 8px;
   margin-bottom: var(--s2);
 }
 .product-card .price .now {
   font-family: var(--ff-display);
-  font-weight: 700; font-size: var(--text-md);
-  color: var(--ink);
+  font-weight: 700; font-size: var(--text-base);
+  color: var(--indigo);
 }
 .product-card .price .was {
   font-family: var(--ff-mono); font-size: 12px;
@@ -606,6 +622,23 @@ input, select, textarea { font: inherit; color: inherit; }
   background: var(--bg); color: var(--ink);
 }
 .product-card .btn:hover { background: var(--indigo); color: var(--paper); }
+.product-card .card-actions {
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+.product-card .btn:disabled,
+.product-card .btn:disabled:hover {
+  background: var(--bg); color: var(--ink-faint);
+  cursor: not-allowed;
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--s7) 0;
+  color: var(--fg-mute);
+}
+.empty-state p { margin-bottom: var(--s5); font-size: var(--text-md); }
 
 /* ---------- Discount banner (2-up) ---------- */
 .discount-row {
@@ -1172,6 +1205,8 @@ input, select, textarea { font: inherit; color: inherit; }
   width: 88px; height: 88px;
   background: var(--bg); border-radius: var(--r-sm); overflow: hidden;
 }
+.cart-row .pic { display: block; }
+.cart-row .qty button:disabled { color: var(--ink-faint); cursor: not-allowed; }
 .cart-row .pic img { width: 100%; height: 100%; object-fit: cover; }
 .cart-row .info .name { font-family: var(--ff-display); font-weight: 600; font-size: var(--text-base); color: var(--ink); margin-bottom: 4px; }
 .cart-row .info .variant { font-family: var(--ff-mono); font-size: var(--text-xs); color: var(--fg-mute); letter-spacing: 0.04em; }

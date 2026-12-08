@@ -1,0 +1,28 @@
+<article class="product-card">
+  <div class="img-wrap">
+    <form method="post" action="{% url 'favorite_toggle' product.id %}">
+      {% csrf_token %}
+      {% if product.id in favorite_ids %}
+      <button type="submit" class="wishlist is-active" aria-label="Remove from wishlist">♥</button>
+      {% else %}
+      <button type="submit" class="wishlist" aria-label="Add to wishlist">♡</button>
+      {% endif %}
+    </form>
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.title }}" />{% endif %}
+  </div>
+  {% if product.count > 0 %}
+  <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
+  {% else %}
+  <div class="stock">Out of stock</div>
+  {% endif %}
+  <a href="{% url 'product_detail' product.id %}" class="name">{{ product.title }}</a>
+  <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
+  <form method="post" action="{% url 'cart_add' product.id %}" class="card-actions">
+    {% csrf_token %}
+    {% if product.count > 0 %}
+    <button type="submit" class="btn">Add to cart →</button>
+    {% else %}
+    <button type="button" class="btn" disabled>Out of stock</button>
+    {% endif %}
+  </form>
+</article>
