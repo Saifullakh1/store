@@ -254,6 +254,9 @@
           <article class="product-card">
             <div class="img-wrap">
               <button class="wishlist" aria-label="Wishlist">♡</button>
+              {% if product.category %}
+              <span class="badge">{{ product.category.title }}</span>
+              {% endif %}
               {% if product.image %}
               <img src="{{ product.image.url }}" alt="{{ product.title }}" />
               {% endif %}
