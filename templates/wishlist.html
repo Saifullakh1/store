@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wishlist — Sprylo</title>
+  <meta name="description" content="Your Sprylo wishlist — products you saved for later." />
+  <meta name="theme-color" content="#4F46E5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% include 'navbar.html' %}
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <div class="crumbs"><a href="{% url 'index' %}">Home</a> <span class="sep">›</span> <span>Wishlist</span></div>
+        <h1>Your wishlist</h1>
+        <p>{{ favoriteItems|length }} saved items.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="products">
+          {% for item in favoriteItems %}
+          <article class="product-card">
+            <div class="img-wrap">
+              <button class="wishlist" aria-label="Remove from wishlist" onclick="location.href=`{% url 'remove_from_wishlist' item.id %}`">♥</button>
+              {% if item.product_link.image %}
+              <img src="{{ item.product_link.image.url }}" alt="{{ item.product_link.title }}" />
+              {% endif %}
+            </div>
+            {% if item.product_link.count > 0 %}
+            <div class="stock"><span class="dot"></span>In stock · {{ item.product_link.count }} items</div>
+            {% else %}
+            <div class="stock">Out of stock</div>
+            {% endif %}
+            <a href="{% url 'product_detail' item.product_link.id %}" class="name">{{ item.product_link.title }}</a>
+            <div class="price"><span class="now">{{ item.product_link.price }} {{ item.product_link.currency }}</span></div>
+            <a href="{% url 'add_to_cart' item.product_link.id %}" class="btn">Add to cart →</a>
+          </article>
+          {% empty %}
+          <p>В избранном пока ничего нет</p>
+          {% endfor %}
+        </div>
+        <div style="margin-top: var(--s5)">
+          <a href="{% url 'index' %}" class="btn btn--ghost">← Continue shopping</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  {% include 'footer.html' %}
+
+  <script src="{% static 'assets/js/main.js' %}" defer></script>
+</body>
+</html>
