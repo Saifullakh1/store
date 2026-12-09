@@ -8,8 +8,8 @@ def index(request):
     products = Product.objects.all()
     categories = Category.objects.all()[:6]
     companies = Company.objects.all()
-    recoms = random.choices(products, k=2)
-    print("recoms", recoms)
+    products_list = list(products)
+    recoms = random.sample(products_list, k=min(2, len(products_list)))
     return render(request, 'index.html', {'products': products[:5], 'categories': categories, 'recoms': recoms, 'companies': companies})
 
 def product_detail(request, pk):
