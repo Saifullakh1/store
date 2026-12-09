@@ -1320,3 +1320,8 @@ input, select, textarea { font: inherit; color: inherit; }
   font-family: var(--ff-mono); font-size: 11px;
   color: var(--ink-faint);
 }
+
+/* ---------- Favorites (избранное) ---------- */
+.product-card .wishlist.is-fav { opacity: 1; color: var(--rose); }
+.icon-btn.is-fav { color: var(--rose); }
+.cart-row .qty input[readonly] { background: transparent; }
