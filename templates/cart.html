@@ -88,12 +88,12 @@
 
             <form method="post" action="{% url 'cart' %}" class="promo-input">
               {% csrf_token %}
-              <input type="email" name="email" placeholder="Email address" value="{{ email }}" required />
+              <input type="text" name="email" placeholder="Email address" value="{{ email }}" />
               <button type="submit">Apply</button>
             </form>
 
             {% if email_error %}
-              <p style="color: var(--rose)">Enter a valid email address.</p>
+              <p style="color: var(--rose);">Invalid email</p>
             {% endif %}
 
             <div class="cart-line"><span>Subtotal · {{ cartItems|length }} items</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">{{ total }} soms</span></div>

@@ -39,23 +39,25 @@ def decrease_amount(request, pk):
     return redirect('cart')
 
 def cart(request):
-    tovari = CartItem.objects.all()
-    summa = 0
-    for x in tovari:
-        summa = summa + x.product_link.price * x.amount
-    milo = ""
-    osh = False
+    items = CartItem.objects.all()
+    total = 0
+    for item in items:
+        total += item.product_link.price * item.amount
+
+    email = ""
+    error = False
+    discount = 0
+
     if request.method == "POST":
-        milo = request.POST.get("email", "").strip()
-        try:
-            validate_email(milo)
-        except ValidationError:
-            osh = True
-    skidka = 0
-    if milo != "" and osh == False:
-        skidka = summa * 20 / 100
-    itog = summa - skidka
-    dannie = {
-    "cartItems": tovari,"total": summa,"email": milo,"email_error": osh,"discount": skidka,"final_total": itog,
+        email = request.POST.get("email", "")
+        if "@" in email and "." in email:
+            discount = total * 20 // 100
+        else:
+            error = True
+
+    final_total = total - discount
+
+    context = {
+     "cartItems": items,"total": total,"email": email,"email_error": error,"discount": discount,"final_total": final_total,
     }
-    return render(request, "cart.html", dannie)
+    return render(request, "cart.html", context)
