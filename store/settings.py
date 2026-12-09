@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'categories',
     'cart',
     'wishlist',
+    'companies',
+    'subscribe',
 ]
 
 MIDDLEWARE = [
@@ -69,6 +71,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'companies.context_processors.companies',
             ],
         },
     },
@@ -135,3 +138,6 @@ MEDIA_ROOT = 'media'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = 'Sprylo <noreply@sprylo.kg>'

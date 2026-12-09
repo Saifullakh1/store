@@ -1320,3 +1320,6 @@ input, select, textarea { font: inherit; color: inherit; }
   font-family: var(--ff-mono); font-size: 11px;
   color: var(--ink-faint);
 }
+
+.newsletter-done { font-weight: 600; color: var(--ink); align-self: center; }
+.newsletter-done a { color: var(--indigo); text-decoration: underline; }

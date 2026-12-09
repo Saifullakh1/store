@@ -6,7 +6,15 @@ from products.models import Product
 def cart(request):
     cart_items = CartItem.objects.all()
     total = sum(item.product_link.price * item.amount for item in cart_items)
-    return render(request, 'cart.html', { 'cartItems': cart_items, 'total': total })
+    discount = request.session.get('discount', 0)
+    discount_sum = total * discount // 100
+    return render(request, 'cart.html', {
+        'cartItems': cart_items,
+        'total': total,
+        'discount': discount,
+        'discount_sum': discount_sum,
+        'final_total': total - discount_sum,
+    })
 
 
 def add_to_cart(request, pk):
