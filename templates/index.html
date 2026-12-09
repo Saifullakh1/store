@@ -261,12 +261,9 @@
     <section class="brands">
       <div class="container">
         <div class="brand-row">
-          <a href="#" class="brand-logo">HP</a>
-          <a href="#" class="brand-logo">Huawei</a>
-          <a href="#" class="brand-logo">Nokia</a>
-          <a href="#" class="brand-logo">Samsung</a>
-          <a href="#" class="brand-logo">Canon</a>
-          <a href="#" class="brand-logo">Sony</a>
+          {% for company in companies %}
+          <a href="{% url 'company_detail' company.id %}" class="brand-logo">{{ company.title }}</a>
+          {% endfor %}
         </div>
       </div>
     </section>
@@ -280,9 +277,9 @@
               <p>Drop your email and we'll send a one-time discount, plus first-look offers on the gear we just got in.
                 Unsubscribe anytime.</p>
             </div>
-            <form class="newsletter-form"
-              onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓';">
-              <input type="email" required placeholder="Enter your email" aria-label="Email address" />
+            <form class="newsletter-form" method="post" action="{% url 'subscribe' %}">
+              {% csrf_token %}
+              <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" />
               <button class="btn" type="submit">Subscribe →</button>
             </form>
           </div>

@@ -15,5 +15,18 @@ class CartItem(models.Model):
     class Meta:
         verbose_name = 'Предмет в корзине'
         verbose_name_plural = 'Предметы в корзине'
+
+
+class Subscriber(models.Model):
+    email = models.EmailField(unique=True, verbose_name="Email")
+    discount = models.IntegerField(default=20, verbose_name="Скидка %")
+    created_at = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return self.email
+
+    class Meta:
+        verbose_name = 'Подписчик'
+        verbose_name_plural = 'Подписчики'
      
      
