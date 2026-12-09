@@ -1,12 +1,16 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import CartItem
 from products.models import Product
+from decimal import Decimal
 
 
 def cart(request):
-    cart_items = CartItem.objects.all()
-    total = sum(item.product_link.price * item.amount for item in cart_items)
-    return render(request, 'cart.html', { 'cartItems': cart_items, 'total': total })
+    cart_items = CartItem.objects.select_related('product_link').all()
+    subtotal = sum((Decimal(str(item.product_link.price)) * Decimal(str(item.amount)) for item in cart_items), Decimal('0'),)
+    discount_percent = request.session.get('discount_percent', 0)
+    discount_amount = (subtotal * Decimal(discount_percent)) / Decimal('100')
+    total = subtotal - discount_amount
+    return render(request, 'cart.html', {'cartItems': cart_items,'subtotal': subtotal,'discount_percent': discount_percent,'discount_amount': discount_amount,'total': total,})
 
 
 def add_to_cart(request, pk):

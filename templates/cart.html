@@ -1,24 +1,26 @@
 {% load static %}
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cart — Sprylo</title>
-  <meta name="description" content="Your Sprylo shopping cart — review items, apply a promo code, and proceed to secure checkout." />
+  <meta name="description"
+    content="Your Sprylo shopping cart — review items, apply a promo code, and proceed to secure checkout." />
   <meta name="theme-color" content="#4F46E5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-
-
-
   {% include 'navbar.html' %}
+
   <main id="main">
 
     <section class="page-head">
@@ -36,21 +38,32 @@
           <div>
             <div class="cart-list">
               {% for item in cartItems %}
-                <article class="cart-row">
+              <article class="cart-row">
                 <div class="pic"><img src="{{ item.product_link.image.url }}" alt="" /></div>
                 <div class="info">
                   <div class="name">{{ item.product_link.title }}</div>
                   <div class="variant">{{ item.product_link.description }}</div>
                 </div>
                 <div class="qty">
-                  <button data-act="-" aria-label="Decrease" onclick="location.href=`{% url 'decrease_amount' item.id %}`">-</button>
+                  <button data-act="-" aria-label="Decrease"
+                    onclick="location.href=`{% url 'decrease_amount' item.id %}`">-</button>
                   <input type="text" value="{{ item.amount }}" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase" onclick="location.href=`{% url 'increase_amount' item.id %}`">+</button>
+                  <button data-act="+" aria-label="Increase"
+                    onclick="location.href=`{% url 'increase_amount' item.id %}`">+</button>
                 </div>
                 <span class="subtotal">{{ item.product_link.price }} {{ item.product_link.currency }}s</span>
-                <button class="remove" aria-label="Remove" onclick="location.href=`{% url 'remove_from_cart' item.id %}`">✕</button>
+                <button class="remove" aria-label="Remove"
+                  onclick="location.href=`{% url 'remove_from_cart' item.id %}`">✕</button>
               </article>
               {% endfor %}
+            </div>
+
+            <div class="cart-summary">
+              <p>Subtotal: {{ subtotal }}</p>
+              {% if discount_percent %}
+              <p>Discount ({{ discount_percent }}% — {{ request.session.promo_code }}): -{{ discount_amount }}</p>
+              {% endif %}
+              <p><strong>Total: {{ total }}</strong></p>
             </div>
 
             <div style="margin-top: var(--s5); display: flex; gap: var(--s3); flex-wrap: wrap">
@@ -58,26 +71,38 @@
               <button class="btn btn--ghost">Update cart</button>
             </div>
 
-            <div style="margin-top: var(--s7); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); padding: var(--s5); background: var(--bg); border-radius: var(--r)">
+            <div
+              style="margin-top: var(--s7); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); padding: var(--s5); background: var(--bg); border-radius: var(--r)">
               <div style="display:flex; align-items:center; gap:var(--s3)">
-                <div style="width:40px; height:40px; background:var(--indigo-soft); color:var(--indigo); border-radius:999px; display:grid; place-items:center; font-size:18px">⚡</div>
+                <div
+                  style="width:40px; height:40px; background:var(--indigo-soft); color:var(--indigo); border-radius:999px; display:grid; place-items:center; font-size:18px">
+                  ⚡</div>
                 <div>
-                  <div style="font-family:var(--ff-display); font-weight:700; font-size:var(--text-sm)">Free fast shipping</div>
-                  <div style="font-family:var(--ff-mono); font-size:11px; color:var(--fg-mute)">2 — 3 business days</div>
+                  <div style="font-family:var(--ff-display); font-weight:700; font-size:var(--text-sm)">Free fast
+                    shipping</div>
+                  <div style="font-family:var(--ff-mono); font-size:11px; color:var(--fg-mute)">2 — 3 business days
+                  </div>
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:var(--s3)">
-                <div style="width:40px; height:40px; background:var(--indigo-soft); color:var(--indigo); border-radius:999px; display:grid; place-items:center; font-size:18px">↺</div>
+                <div
+                  style="width:40px; height:40px; background:var(--indigo-soft); color:var(--indigo); border-radius:999px; display:grid; place-items:center; font-size:18px">
+                  ↺</div>
                 <div>
-                  <div style="font-family:var(--ff-display); font-weight:700; font-size:var(--text-sm)">30-day free returns</div>
+                  <div style="font-family:var(--ff-display); font-weight:700; font-size:var(--text-sm)">30-day free
+                    returns</div>
                   <div style="font-family:var(--ff-mono); font-size:11px; color:var(--fg-mute)">No questions asked</div>
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:var(--s3)">
-                <div style="width:40px; height:40px; background:var(--indigo-soft); color:var(--indigo); border-radius:999px; display:grid; place-items:center; font-size:18px">★</div>
+                <div
+                  style="width:40px; height:40px; background:var(--indigo-soft); color:var(--indigo); border-radius:999px; display:grid; place-items:center; font-size:18px">
+                  ★</div>
                 <div>
-                  <div style="font-family:var(--ff-display); font-weight:700; font-size:var(--text-sm)">2-year warranty</div>
-                  <div style="font-family:var(--ff-mono); font-size:11px; color:var(--fg-mute)">On every Sprylo order</div>
+                  <div style="font-family:var(--ff-display); font-weight:700; font-size:var(--text-sm)">2-year warranty
+                  </div>
+                  <div style="font-family:var(--ff-mono); font-size:11px; color:var(--fg-mute)">On every Sprylo order
+                  </div>
                 </div>
               </div>
             </div>
@@ -91,23 +116,34 @@
               <button>Apply</button>
             </div>
 
-            <div class="cart-line"><span>Subtotal · {{ cartItems|length }} items</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">{{ total }} soms</span></div>
-            <div class="cart-line"><span>Shipping</span><span style="color: var(--emerald); font-weight: 600">Free</span></div>
-            <div class="cart-line"><span>Tax</span><span style="color: var(--rose); font-family:var(--ff-display); font-weight:600">−0 som</span></div>
+            <div class="cart-line"><span>Subtotal · {{ cartItems|length }} items</span><span
+                style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">{{ total }} soms</span></div>
+            <div class="cart-line"><span>Shipping</span><span
+                style="color: var(--emerald); font-weight: 600">Free</span></div>
+            <div class="cart-line"><span>Tax</span><span
+                style="color: var(--rose); font-family:var(--ff-display); font-weight:600">−0 som</span></div>
 
             <div class="cart-line is-total"><span>Total</span><span>{{ total }} soms</span></div>
 
             <a href="#" class="btn btn--indigo btn--block">Proceed to checkout →</a>
 
             <div style="display: flex; justify-content: center; gap: var(--s3); margin-top: var(--s5); flex-wrap: wrap">
-              <span style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">VISA</span>
-              <span style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">MASTERCARD</span>
-              <span style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">AMEX</span>
-              <span style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">PAYPAL</span>
-              <span style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">APPLE PAY</span>
+              <span
+                style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">VISA</span>
+              <span
+                style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">MASTERCARD</span>
+              <span
+                style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">AMEX</span>
+              <span
+                style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">PAYPAL</span>
+              <span
+                style="font-family: var(--ff-mono); font-size: 11px; color: var(--fg-mute); padding: 6px 10px; background: var(--paper); border-radius: 4px">APPLE
+                PAY</span>
             </div>
 
-            <p style="margin-top: var(--s5); font-size: 11px; font-family: var(--ff-mono); color: var(--fg-mute); text-align: center; line-height: 1.6">Encrypted checkout · SSL secured. Your payment information is never stored on our servers.</p>
+            <p
+              style="margin-top: var(--s5); font-size: 11px; font-family: var(--ff-mono); color: var(--fg-mute); text-align: center; line-height: 1.6">
+              Encrypted checkout · SSL secured. Your payment information is never stored on our servers.</p>
           </aside>
 
         </div>
@@ -120,4 +156,5 @@
 
   <script src="{% static 'assets/js/main.js' %}" defer></script>
 </body>
+
 </html>
