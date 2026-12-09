@@ -1,12 +1,10 @@
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import CartItem
 from products.models import Product
 
 
-def cart(request):
-    cart_items = CartItem.objects.all()
-    total = sum(item.product_link.price * item.amount for item in cart_items)
-    return render(request, 'cart.html', { 'cartItems': cart_items, 'total': total })
 
 
 def add_to_cart(request, pk):
@@ -39,3 +37,25 @@ def decrease_amount(request, pk):
     else:
         item.delete()
     return redirect('cart')
+
+def cart(request):
+    tovari = CartItem.objects.all()
+    summa = 0
+    for x in tovari:
+        summa = summa + x.product_link.price * x.amount
+    milo = ""
+    osh = False
+    if request.method == "POST":
+        milo = request.POST.get("email", "").strip()
+        try:
+            validate_email(milo)
+        except ValidationError:
+            osh = True
+    skidka = 0
+    if milo != "" and osh == False:
+        skidka = summa * 20 / 100
+    itog = summa - skidka
+    dannie = {
+    "cartItems": tovari,"total": summa,"email": milo,"email_error": osh,"discount": skidka,"final_total": itog,
+    }
+    return render(request, "cart.html", dannie)
