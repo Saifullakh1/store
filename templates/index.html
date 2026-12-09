@@ -280,11 +280,11 @@
               <p>Drop your email and we'll send a one-time discount, plus first-look offers on the gear we just got in.
                 Unsubscribe anytime.</p>
             </div>
-            <form class="newsletter-form"
-              onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓';">
-              <input type="email" required placeholder="Enter your email" aria-label="Email address" />
-              <button class="btn" type="submit">Subscribe →</button>
-            </form>
+            <form class="newsletter-form" method="post" action="{% url 'subscribe' %}">
+  {% csrf_token %}
+  <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" />
+  <button class="btn" type="submit">Subscribe →</button>
+</form>
           </div>
         </div>
       </div>
