@@ -6,8 +6,8 @@ import random
 def index(request):
     products = Product.objects.all()
     categories = Category.objects.all()[:6]
-    recoms = random.choices(products, weights=[10, 10, 10], k=2)
-    print("recoms", recoms)
+    products_list = list(products)
+    recoms = random.sample(products_list, k=min(2, len(products_list)))
     return render(request, 'index.html', {'products': products[:5], 'categories': categories, 'recoms': recoms})
 
 
