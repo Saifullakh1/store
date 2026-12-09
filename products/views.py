@@ -19,3 +19,11 @@ def product_detail(request, pk):
         'product': product,
         'related_products': related_products,
     })
+
+
+def cart(request):
+    return render(request, 'cart.html')
+
+
+def favorites(request):
+    return render(request, 'favorites.html')
