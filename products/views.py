@@ -1,14 +1,38 @@
-from django.shortcuts import get_object_or_404, render
-from .models import Product, Category
-import random
-
+from django.shortcuts import get_object_or_404, render, redirect
+from django.core.mail import send_mail
+from django.conf import settings
+from .models import Product, Category, Company, Subscriber
 
 def index(request):
     products = Product.objects.all()
-    categories = Category.objects.all()[:6]
-    products_list = list(products)
-    recoms = random.sample(products_list, k=min(2, len(products_list)))
-    return render(request, 'index.html', {'products': products[:5], 'categories': categories, 'recoms': recoms})
+    categories = Category.objects.all()
+    companies = Company.objects.all()
+
+    company_name = request.GET.get('company')
+    if company_name:
+        products = products.filter(title__icontains=company_name)
+
+    return render(request, 'index.html', {
+        'products': products,
+        'categories': categories,
+        'companies': companies,
+    })
+
+
+def subscribe(request):
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        if email:
+            Subscriber.objects.get_or_create(email=email)
+            request.session['has_discount'] = True
+            send_mail(
+                'Ваша скидка 20% в Sprylo',
+                'Спасибо за подписку! Вы получили скидку 20% на заказ. Она уже применена в вашей корзине.',
+                settings.DEFAULT_FROM_EMAIL,
+                [email],
+                fail_silently=False,
+            )
+    return redirect('index')
 
 
 def product_detail(request, pk):

@@ -95,7 +95,10 @@
             <div class="cart-line"><span>Shipping</span><span style="color: var(--emerald); font-weight: 600">Free</span></div>
             <div class="cart-line"><span>Tax</span><span style="color: var(--rose); font-family:var(--ff-display); font-weight:600">−0 som</span></div>
 
-            <div class="cart-line is-total"><span>Total</span><span>{{ total }} soms</span></div>
+            {% if has_discount %}
+        <div class="cart-line"><span>Discount (20%)</span><span style="color: var(--emerald);">-{{ discount_amount }} soms</span></div>
+        {% endif %}
+        <div class="cart-line is-total"><span>Total</span><span>{{ final_total }} soms</span></div>
 
             <a href="#" class="btn btn--indigo btn--block">Proceed to checkout →</a>
 

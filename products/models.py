@@ -26,3 +26,26 @@ class Product(models.Model):
         verbose_name = 'Продукт'
         verbose_name_plural = 'Продукты'
 
+
+
+class Company(models.Model):
+    name = models.CharField(max_length=100, verbose_name="Название")
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = 'Компания'
+        verbose_name_plural = 'Компании'
+
+
+class Subscriber(models.Model):
+    email = models.EmailField(unique=True, verbose_name="Email")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата подписки")
+
+    def __str__(self):
+        return self.email
+
+    class Meta:
+        verbose_name = 'Подписчик'
+        verbose_name_plural = 'Подписчики'
