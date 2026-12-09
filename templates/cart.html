@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +56,7 @@
       <div class="container">
         <div class="crumbs"><a href="index.html">Home</a> <span class="sep">›</span> <span>Shopping cart</span></div>
         <h1>Your cart</h1>
-        <p>3 items · ready to ship. Free delivery on this order. Estimated arrival 21 – 23 May.</p>
+        <p>{{ cartItems|length }} items · ready to ship. Free delivery on this order. Estimated arrival 21 – 23 May.</p>
       </div>
     </section>
 
@@ -65,50 +66,22 @@
 
           <div>
             <div class="cart-list">
-              <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=200&q=80&auto=format&fit=crop" alt="" /></div>
+              {% for item in cartItems %}
+                <article class="cart-row">
+                <div class="pic"><img src="{{ item.product_link.image.url }}" alt="" /></div>
                 <div class="info">
-                  <div class="name">Apple HomePod 2nd Gen Speaker</div>
-                  <div class="variant">White · Stereo pair · No AppleCare</div>
+                  <div class="name">{{ item.product_link.title }}</div>
+                  <div class="variant">{{ item.product_link.description }}</div>
                 </div>
                 <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
-                  <input type="text" value="1" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
+                  <button data-act="-" aria-label="Decrease" onclick="location.href=`{% url 'decrease_amount' item.id %}`">-</button>
+                  <input type="text" value="{{ item.amount }}" inputmode="numeric" aria-label="Quantity" />
+                  <button data-act="+" aria-label="Increase" onclick="location.href=`{% url 'increase_amount' item.id %}`">+</button>
                 </div>
-                <span class="subtotal">$280</span>
-                <button class="remove" aria-label="Remove">✕</button>
+                <span class="subtotal">{{ item.product_link.price }} {{ item.product_link.currency }}s</span>
+                <button class="remove" aria-label="Remove" onclick="location.href=`{% url 'remove_from_cart' item.id %}`">✕</button>
               </article>
-
-              <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80&auto=format&fit=crop" alt="" /></div>
-                <div class="info">
-                  <div class="name">Apple Watch Series 9</div>
-                  <div class="variant">41mm · Midnight aluminum · Sport band M/L</div>
-                </div>
-                <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
-                  <input type="text" value="1" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
-                </div>
-                <span class="subtotal">$680</span>
-                <button class="remove" aria-label="Remove">✕</button>
-              </article>
-
-              <article class="cart-row">
-                <div class="pic"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=200&q=80&auto=format&fit=crop" alt="" /></div>
-                <div class="info">
-                  <div class="name">Beats Studio Buds Pro</div>
-                  <div class="variant">Black · Active noise cancelling</div>
-                </div>
-                <div class="qty">
-                  <button data-act="-" aria-label="Decrease">−</button>
-                  <input type="text" value="2" inputmode="numeric" aria-label="Quantity" />
-                  <button data-act="+" aria-label="Increase">+</button>
-                </div>
-                <span class="subtotal">$560</span>
-                <button class="remove" aria-label="Remove">✕</button>
-              </article>
+              {% endfor %}
             </div>
 
             <div style="margin-top: var(--s5); display: flex; gap: var(--s3); flex-wrap: wrap">
@@ -149,12 +122,11 @@
               <button>Apply</button>
             </div>
 
-            <div class="cart-line"><span>Subtotal · 3 items</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">$1,520.00</span></div>
+            <div class="cart-line"><span>Subtotal · {{ cartItems|length }} items</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">{{ total }} soms</span></div>
             <div class="cart-line"><span>Shipping</span><span style="color: var(--emerald); font-weight: 600">Free</span></div>
-            <div class="cart-line"><span>Estimated tax</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">$121.60</span></div>
-            <div class="cart-line"><span>Promo · WELCOME20</span><span style="color: var(--rose); font-family:var(--ff-display); font-weight:600">−$56.00</span></div>
+            <div class="cart-line"><span>Tax</span><span style="color: var(--rose); font-family:var(--ff-display); font-weight:600">−0 som</span></div>
 
-            <div class="cart-line is-total"><span>Total</span><span>$1,585.60</span></div>
+            <div class="cart-line is-total"><span>Total</span><span>{{ total }} soms</span></div>
 
             <a href="#" class="btn btn--indigo btn--block">Proceed to checkout →</a>
 
@@ -206,6 +178,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="{% static 'assets/js/main.js' %}" defer></script>
 </body>
 </html>
