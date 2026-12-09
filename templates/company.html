@@ -1,0 +1,92 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ company.title }} — Sprylo</title>
+  <meta name="description" content="Browse the full Sprylo catalogue — smartphones, laptops, cameras, audio, wearables, and gaming. Filter by brand, price, and rating." />
+  <meta name="theme-color" content="#4F46E5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% include 'navbar.html' %}
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <div class="crumbs"><a href="{% url 'index' %}">Home</a> <span class="sep">›</span> <span>{{ company.title }}</span></div>
+        <h1>{{ company.title }}</h1>
+        <p>{{ products|length }} product{{ products|length|pluralize }} from this company.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="shop-layout">
+
+          <aside class="filters" aria-label="Categories">
+            <div class="filter-block">
+              <h3>Category</h3>
+              {% for cat in categories %}
+              <a href="{% url 'category_detail' cat.id %}" class="cat-link{% if cat.id == category.id %} is-active{% endif %}">
+                {{ cat.title }} <span class="ct">{{ cat.product_category.count }}</span>
+              </a>
+              {% endfor %}
+            </div>
+          </aside>
+
+          <div>
+            <div class="shop-toolbar">
+              <span class="count">Showing {{ products|length }} product{{ products|length|pluralize }}</span>
+            </div>
+
+            <div class="shop-grid">
+              {% for product in products %}
+              <article class="product-card">
+                <div class="img-wrap">
+                  <button class="wishlist">♡</button>
+                  {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.title }}" />{% endif %}
+                </div>
+                {% if product.count > 0 %}
+                <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
+                {% else %}
+                <div class="stock">Out of stock</div>
+                {% endif %}
+                <a href="{% url 'product_detail' product.id %}" class="name">{{ product.title }}</a>
+                <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
+                <a href="cart.html" class="btn">Order now →</a>
+              </article>
+              {% empty %}
+              <p>В этой категории пока нет товаров</p>
+              {% endfor %}
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="brands">
+      <div class="container">
+        <div class="brand-row">
+          <a href="#" class="brand-logo">HP</a><a href="#" class="brand-logo">Huawei</a>
+          <a href="#" class="brand-logo">Nokia</a><a href="#" class="brand-logo">Samsung</a>
+          <a href="#" class="brand-logo">Canon</a><a href="#" class="brand-logo">Sony</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  {% include 'footer.html' %}
+
+  <script src="{% static 'assets/js/main.js' %}" defer></script>
+</body>
+</html>
