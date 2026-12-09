@@ -59,7 +59,7 @@
             <path d="M4 21c0-4 4-7 8-7s8 3 8 7" />
           </svg>
         </a>
-        <a href="{% url 'favorites' %}" class="icon-btn" aria-label="Wishlist">
+        <a href="{% url 'favorites' %}" class="icon-btn" aria-label="Wishlist" data-tooltip="Избранное">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path
@@ -67,7 +67,7 @@
           </svg>
           <span class="count">{{ favorites_count }}</span>
         </a>
-        <a href="{% url 'cart_detail' %}" class="icon-btn icon-btn--cart" aria-label="Cart">
+        <a href="{% url 'cart_detail' %}" class="icon-btn icon-btn--cart" aria-label="Cart" data-tooltip="Корзина">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z" />
@@ -247,10 +247,10 @@
           {% for product in products %}
           <article class="product-card">
             <div class="img-wrap">
-              <form method="post" action="{% url 'favorite_toggle' product.id %}">{% csrf_token %}<button class="wishlist" aria-label="Wishlist"{% if product.id in favorite_ids %} style="opacity:1; color:var(--rose)"{% endif %}>{% if product.id in favorite_ids %}♥{% else %}♡{% endif %}</button></form>
               {% if product.image %}
               <img src="{{ product.image.url }}" alt="{{ product.title }}" />
               {% endif %}
+              <form data-ajax method="post" action="{% url 'favorite_toggle' product.id %}">{% csrf_token %}<button class="wishlist" aria-label="Wishlist"{% if product.id in favorite_ids %} style="opacity:1; color:var(--rose)"{% endif %}>{% if product.id in favorite_ids %}♥{% else %}♡{% endif %}</button></form>
             </div>
             {% if product.count > 0 %}
             <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
@@ -259,7 +259,7 @@
             {% endif %}
             <a href="{% url 'product_detail' product.id %}" class="name">{{ product.title }}</a>
             <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
-            <form method="post" action="{% url 'cart_add' product.id %}">{% csrf_token %}<button type="submit" class="btn">Order now →</button></form>
+            <form data-ajax method="post" action="{% url 'cart_add' product.id %}">{% csrf_token %}<button type="submit" class="btn">Order now →</button></form>
           </article>
           {% empty %}
           <p>Товаров пока нет</p>
@@ -500,6 +500,7 @@
   </footer>
 
   <script src="{% static 'assets/js/main.js' %}" defer></script>
+  <script src="{% static 'assets/js/cart.js' %}" defer></script>
 </body>
 
 </html>

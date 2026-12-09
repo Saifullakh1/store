@@ -31,8 +31,8 @@
       </form>
       <div class="icon-row">
         <a href="#" class="icon-btn" aria-label="Account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></a>
-        <a href="{% url 'favorites' %}" class="icon-btn" aria-label="Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count">{{ favorites_count }}</span></a>
-        <a href="{% url 'cart_detail' %}" class="icon-btn icon-btn--cart" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg><span class="count">{{ cart_count }}</span></a>
+        <a href="{% url 'favorites' %}" class="icon-btn" aria-label="Wishlist" data-tooltip="Избранное"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="count">{{ favorites_count }}</span></a>
+        <a href="{% url 'cart_detail' %}" class="icon-btn icon-btn--cart" aria-label="Cart" data-tooltip="Корзина"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg><span class="count">{{ cart_count }}</span></a>
         <button class="nav-toggle" aria-label="Open menu">≡</button>
       </div>
     </div>
@@ -63,7 +63,7 @@
       <div class="container">
         <div class="crumbs"><a href="{% url 'index' %}">Home</a> <span class="sep">›</span> <span>Корзина</span></div>
         <h1>Корзина</h1>
-        <p>{% if items %}Товаров в корзине: {{ cart_count }}{% else %}Корзина пока пустая{% endif %}</p>
+        <p>{% if items %}Товаров в корзине: <span data-cart-count>{{ cart_count }}</span>{% else %}Корзина пока пустая{% endif %}</p>
       </div>
     </section>
 
@@ -75,42 +75,47 @@
           <div>
             <div class="cart-list">
               {% for item in items %}
-              <article class="cart-row">
+              <article class="cart-row" data-cart-row="{{ item.product.id }}">
                 <div class="pic">{% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" />{% endif %}</div>
                 <div class="info">
                   <a href="{% url 'product_detail' item.product.id %}" class="name">{{ item.product.title }}</a>
                   <div class="variant">{{ item.product.price }} {{ item.product.get_currency_display }} за шт.</div>
                 </div>
                 <div class="qty">
-                  <form method="post" action="{% url 'cart_decrease' item.product.id %}">{% csrf_token %}<button type="submit" aria-label="Уменьшить">−</button></form>
-                  <input type="text" value="{{ item.quantity }}" readonly aria-label="Количество" />
-                  <form method="post" action="{% url 'cart_add' item.product.id %}">{% csrf_token %}<button type="submit" aria-label="Увеличить">+</button></form>
+                  <form data-ajax method="post" action="{% url 'cart_decrease' item.product.id %}">{% csrf_token %}<button type="submit" aria-label="Уменьшить">−</button></form>
+                  <input type="text" value="{{ item.quantity }}" data-quantity readonly aria-label="Количество" />
+                  <form data-ajax method="post" action="{% url 'cart_add' item.product.id %}">{% csrf_token %}<button type="submit" aria-label="Увеличить">+</button></form>
                 </div>
-                <span class="subtotal">{{ item.subtotal }} {{ item.product.get_currency_display }}</span>
-                <form method="post" action="{% url 'cart_remove' item.product.id %}">{% csrf_token %}<button type="submit" class="remove" aria-label="Удалить">✕</button></form>
+                <span class="subtotal"><span data-subtotal>{{ item.subtotal }}</span> {{ item.product.get_currency_display }}</span>
+                <form data-ajax method="post" action="{% url 'cart_remove' item.product.id %}">{% csrf_token %}<button type="submit" class="remove" aria-label="Удалить">✕</button></form>
               </article>
               {% endfor %}
             </div>
 
             <div style="margin-top: var(--s5); display: flex; gap: var(--s3); flex-wrap: wrap">
               <a href="{% url 'index' %}" class="btn btn--ghost">← Продолжить покупки</a>
-              <a href="{% url 'favorites' %}" class="btn btn--ghost">♡ Избранное ({{ favorites_count }})</a>
+              <a href="{% url 'favorites' %}" class="btn btn--ghost">♡ Избранное (<span data-favorites-count>{{ favorites_count }}</span>)</a>
+              <form data-ajax data-confirm="Удалить все товары из корзины?" method="post" action="{% url 'cart_clear' %}" style="margin-left: auto">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--ghost" style="color: var(--rose); border-color: var(--rose)">🗑 Очистить корзину</button>
+              </form>
             </div>
           </div>
 
           <aside class="cart-summary">
             <h3>Ваш заказ</h3>
-            <div class="cart-line"><span>Товаров</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)">{{ cart_count }} шт.</span></div>
+            <div class="cart-line"><span>Товаров</span><span style="font-family:var(--ff-display); font-weight:600; color:var(--ink)"><span data-cart-count>{{ cart_count }}</span> шт.</span></div>
             <div class="cart-line"><span>Доставка</span><span style="color: var(--emerald); font-weight: 600">Бесплатно</span></div>
-            <div class="cart-line is-total"><span>Итого</span><span>{{ total }}</span></div>
+            <div class="cart-line is-total"><span>Итого</span><span data-total>{{ total }}</span></div>
             <a href="#" class="btn btn--indigo btn--block">Оформить заказ →</a>
           </aside>
 
         </div>
-        {% else %}
+        {% endif %}
+        <div data-cart-empty{% if items %} hidden{% endif %}>
         <p>В корзине пока ничего нет. Нажмите «Order now» у товара, чтобы добавить его сюда.</p>
         <a href="{% url 'index' %}" class="btn btn--indigo" style="margin-top: var(--s5)">← На главную</a>
-        {% endif %}
+        </div>
       </div>
     </section>
 
@@ -152,5 +157,6 @@
   </footer>
 
   <script src="{% static 'assets/js/main.js' %}" defer></script>
+  <script src="{% static 'assets/js/cart.js' %}" defer></script>
 </body>
 </html>
