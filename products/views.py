@@ -1,14 +1,20 @@
 from django.shortcuts import get_object_or_404, render
-from .models import Product, Category
+from .models import Product, Category, Company
 import random
 
 
 def index(request):
     products = Product.objects.all()
     categories = Category.objects.all()[:6]
+    companies = Company.objects.all()
     products_list = list(products)
     recoms = random.sample(products_list, k=min(2, len(products_list)))
-    return render(request, 'index.html', {'products': products[:5], 'categories': categories, 'recoms': recoms})
+    return render(request, 'index.html', {
+        'products': products[:5],
+        'categories': categories,
+        'companies': companies,
+        'recoms': recoms,
+    })
 
 
 def product_detail(request, pk):
@@ -27,4 +33,18 @@ def product_detail(request, pk):
 def list_shop(request):
     products = Product.objects.all()
     categories = Category.objects.all()
-    return render(request, 'shop.html', {'products': products, 'categories': categories})
+    companies = Company.objects.all()
+    return render(request, 'shop.html', {'products': products, 'categories': categories, 'companies': companies})
+
+
+def company_detail(request, pk):
+    company = get_object_or_404(Company, pk=pk)
+    products = Product.objects.filter(company=company)
+    categories = Category.objects.all()
+    companies = Company.objects.all()
+    return render(request, 'shop.html', {
+        'company': company,
+        'products': products,
+        'categories': categories,
+        'companies': companies,
+    })
