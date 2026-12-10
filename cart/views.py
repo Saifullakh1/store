@@ -37,6 +37,10 @@ def subscribe(request):
 
     subscriber, created = Subscriber.objects.get_or_create(email=email)
 
+    if request.user.is_authenticated and subscriber.user is None:
+        subscriber.user = request.user
+        subscriber.save()
+
     send_mail(
         subject=f'Ваша скидка {subscriber.discount}% в Sprylo',
         message=f'Спасибо за подписку! Вы получили скидку {subscriber.discount}% на заказ. '

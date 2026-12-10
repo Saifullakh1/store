@@ -2,6 +2,9 @@ from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth import login as auth_login, authenticate
+from products.models import Product
+from cart.models import CartItem, Subscriber
+from wishlist.models import FavoriteItem
 
 
 def register(request):
@@ -35,3 +38,17 @@ def login(request):
             return redirect('index')
 
     return render(request, 'users/login.html')
+
+
+def profile(request):
+    if request.user.is_authenticated: 
+        username = request.user.username
+        email = request.user.email
+        orders = Product.objects.filter(user=request.user)
+        carts = CartItem.objects.filter(user=request.user)
+        subs = Subscriber.objects.filter(user=request.user)
+        favorites = FavoriteItem.objects.filter(user=request.user)
+    else:
+        return redirect('login')
+    
+    return render(request, 'profile.html', {'username': username, 'email': email, 'orders': orders, 'subs': subs, 'carts': carts, 'favorites': favorites})

@@ -1,5 +1,6 @@
 from django.db import models
 from categories.models import Category
+from django.conf import settings
 
 
 class CurrencyChoice(models.TextChoices):
@@ -28,6 +29,7 @@ class Product(models.Model):
     count = models.IntegerField(default=0, verbose_name="Количество")
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, related_name="product_category", null=True)
     company = models.ForeignKey(Company, on_delete=models.SET_NULL, related_name="product_company", null=True)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, related_name="product_user", null=True)
 
 
     def __str__(self):
@@ -37,4 +39,3 @@ class Product(models.Model):
     class Meta:
         verbose_name = 'Продукт'
         verbose_name_plural = 'Продукты'
-

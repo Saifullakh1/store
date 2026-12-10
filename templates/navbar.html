@@ -14,7 +14,7 @@
 
         <div class="icon-row">
             {% if user.is_authenticated %}
-            <a href="#" class="header-user">
+            <a href="{% url 'profile' %}" class="header-user">
                 <span class="icon-btn">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                          stroke-linecap="round">

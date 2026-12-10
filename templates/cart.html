@@ -50,11 +50,13 @@
                 <span class="subtotal">{{ item.product_link.price }} {{ item.product_link.currency }}s</span>
                 <button class="remove" aria-label="Remove" onclick="location.href=`{% url 'remove_from_cart' item.id %}`">✕</button>
               </article>
-              {% endfor %}
+              {% empty %}
+              <p class="products-empty">Товаров в корзине пока нет</p>
+            {% endfor %}
             </div>
 
             <div style="margin-top: var(--s5); display: flex; gap: var(--s3); flex-wrap: wrap">
-              <a href="shop.html" class="btn btn--ghost">← Continue shopping</a>
+              <a href="{% url 'list_shop' %}" class="btn btn--ghost">← Continue shopping</a>
               <button class="btn btn--ghost">Update cart</button>
             </div>
 
