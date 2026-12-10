@@ -2261,3 +2261,97 @@ input, select, textarea { font: inherit; color: inherit; }
   .picks { grid-template-columns: 1fr; }
   .pick { grid-template-columns: 120px 1fr; gap: 14px; padding: 12px; }
 }
+
+.home-banner-slider {
+  padding: var(--s6) 0;
+  background: var(--bg);
+}
+.home-banner-slide {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+  align-items: center;
+  gap: var(--s7);
+  min-height: 340px;
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--rule);
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--paper), var(--indigo-soft));
+}
+.home-banner-slide.is-active {
+  display: grid;
+  animation: home-banner-appear 350ms ease;
+}
+.home-banner-slide > div:first-child > p:first-child {
+  margin: 0 0 var(--s3);
+  color: var(--indigo);
+  font-family: var(--ff-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.home-banner-slide h2 {
+  margin: 0 0 var(--s3);
+  color: var(--ink);
+  font-family: var(--ff-display);
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.1;
+}
+.home-banner-slide > div:first-child > p:nth-of-type(2) {
+  max-width: 480px;
+  margin: 0 0 var(--s5);
+  color: var(--fg-soft);
+  line-height: 1.6;
+}
+.home-banner-slide img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+}
+.home-banner-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.home-banner-buttons button {
+  min-width: 100px;
+  padding: 10px 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background 180ms var(--ease), color 180ms var(--ease);
+}
+.home-banner-buttons button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.home-banner-buttons button:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+@keyframes home-banner-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  .home-banner-slide {
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+    min-height: 0;
+    padding: var(--s5);
+  }
+  .home-banner-slide img {
+    max-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-banner-slide.is-active {
+    animation: none;
+  }
+}

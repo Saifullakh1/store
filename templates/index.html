@@ -52,6 +52,33 @@
         </form>
       </div>
     </section>
+    <section class="home-banner-slider">
+      <div class="container">
+        {% for product in products|slice:":3" %}
+        <article class="home-banner-slide{% if forloop.first %} is-active{% endif %}">
+          <div>
+            <p>Special offer</p>
+            <h2>{{ product.title }}</h2>
+            <p>{{ product.description|truncatewords:12 }}</p>
+            <a href="{% url 'product_detail' product.id %}" class="btn btn--indigo">
+              See product
+            </a>
+          </div>
+
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.title }}" />
+          {% endif %}
+        </article>
+        {% empty %}
+        <p>Товаров пока нет!Добавь их Амирхончик</p>
+        {% endfor %}
+
+        <div class="home-banner-buttons">
+          <button type="button" class="home-banner-prev">Назад</button>
+          <button type="button" class="home-banner-next">Вперёд</button>
+        </div>
+      </div>
+    </section>
 
     <script>
       (function () {

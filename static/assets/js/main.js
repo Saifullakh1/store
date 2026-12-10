@@ -19,6 +19,23 @@
     if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) setDrawer(false);
   });
 
+  const bannerSlides = document.querySelectorAll('.home-banner-slide');
+  const bannerPrev = document.querySelector('.home-banner-prev');
+  const bannerNext = document.querySelector('.home-banner-next');
+
+  if (bannerSlides.length > 0 && bannerPrev && bannerNext) {
+    let currentBanner = 0;
+
+    function showBanner(number) {
+      bannerSlides[currentBanner].classList.remove('is-active');
+      currentBanner = (number + bannerSlides.length) % bannerSlides.length;
+      bannerSlides[currentBanner].classList.add('is-active');
+    }
+
+    bannerPrev.addEventListener('click', () => showBanner(currentBanner - 1));
+    bannerNext.addEventListener('click', () => showBanner(currentBanner + 1));
+  }
+
   // Category tabs (just visual switch)
   document.querySelectorAll('.tabs').forEach((tablist) => {
     tablist.querySelectorAll('.tab').forEach((tab) => {
