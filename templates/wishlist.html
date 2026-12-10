@@ -29,26 +29,36 @@
 
     <section class="section">
       <div class="container">
-        <div class="products">
+        <div class="products products--trend">
           {% for item in favoriteItems %}
-          <article class="product-card">
+          <article class="product-card product-card--trend">
             <div class="img-wrap">
-              <button class="wishlist" aria-label="Remove from wishlist" onclick="location.href=`{% url 'remove_from_wishlist' item.id %}`">♥</button>
+              <a href="{% url 'remove_from_wishlist' item.id %}" class="wishlist wishlist--active" aria-label="Remove from wishlist">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </a>
               {% if item.product_link.image %}
-              <img src="{{ item.product_link.image.url }}" alt="{{ item.product_link.title }}" />
+              <img src="{{ item.product_link.image.url }}" alt="{{ item.product_link.title }}" loading="lazy" />
               {% endif %}
             </div>
-            {% if item.product_link.count > 0 %}
-            <div class="stock"><span class="dot"></span>In stock · {{ item.product_link.count }} items</div>
-            {% else %}
-            <div class="stock">Out of stock</div>
-            {% endif %}
             <a href="{% url 'product_detail' item.product_link.id %}" class="name">{{ item.product_link.title }}</a>
-            <div class="price"><span class="now">{{ item.product_link.price }} {{ item.product_link.currency }}</span></div>
-            <a href="{% url 'add_to_cart' item.product_link.id %}" class="btn">Add to cart →</a>
+            {% if item.product_link.count > 0 %}<div class="stock">{{ item.product_link.count }} items left</div>{% else %}<div class="stock">Out of stock</div>{% endif %}
+            <div class="product-card__foot">
+              <span class="product-card__price">{{ item.product_link.price }} <small>{{ item.product_link.currency }}</small></span>
+              <a href="{% url 'add_to_cart' item.product_link.id %}" class="product-card__buy">
+                Add to cart
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
           </article>
           {% empty %}
-          <p>В избранном пока ничего нет</p>
+          <p class="products-empty">В избранном пока ничего нет</p>
           {% endfor %}
         </div>
         <div style="margin-top: var(--s5)">

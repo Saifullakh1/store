@@ -1,0 +1,98 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Sprylo — Tech &amp; Gadgets Ecommerce HTML Template</title>
+    <meta name="description"
+          content="Sprylo is a free modern HTML template for tech and electronics stores — multi-color bento hero, indigo primary palette, Plus Jakarta + Outfit + Roboto Mono pair, 5 fully responsive pages, no framework, no build step."/>
+    <meta name="theme-color" content="#4F46E5"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"/>
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}"/>
+</head>
+{% include 'navbar.html' %}
+
+<body>
+
+<section style="background: var(--paper)">
+    <div class="container">
+        {% comment %} начало {% endcomment %}
+        <div class="auth-card">
+  <div class="auth-header">
+    <h1 class="auth-title">Registration</h1>
+    <p class="auth-subtitle">
+      Already have an account?
+      <a class="auth-link" href="{% url 'login' %}">Sign in here</a>
+    </p>
+  </div>
+
+  <form class="auth-form" method="post" action="{% url 'register' %}">
+    {% csrf_token %}
+
+    <!-- Разделитель OR -->
+    <div class="divider">Or</div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color: #dc2626; margin: 0 0 12px;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <!-- Сетка инпутов -->
+    <div class="form-grid">
+      <div class="input-group">
+        <input type="text" id="first-name" name="first_name" class="form-input" placeholder=" " required>
+        <label for="first-name" class="form-label">First name</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="last-name" name="last_name" class="form-input" placeholder=" " required>
+        <label for="last-name" class="form-label">Last name</label>
+      </div>
+
+      <div class="input-group full-width">
+        <input type="text" id="username" name="username" class="form-input" placeholder=" " required>
+        <label for="username" class="form-label">Username</label>
+      </div>
+
+      <div class="input-group full-width">
+        <input type="email" id="email" name="email" class="form-input" placeholder=" " required>
+        <label for="email" class="form-label">Email</label>
+      </div>
+
+      <div class="input-group full-width">
+        <input type="password" id="password1" name="password1" class="form-input" placeholder=" " required>
+        <label for="password1" class="form-label">Password</label>
+      </div>
+
+      <div class="input-group full-width">
+        <input type="password" id="password2" name="password2" class="form-input" placeholder=" " required>
+        <label for="password2" class="form-label">Confirm password</label>
+      </div>
+    </div>
+
+    <!-- Чекбокс -->
+    <div class="checkbox-group">
+      <input id="terms" type="checkbox" class="form-checkbox" required>
+      <label for="terms" class="checkbox-label">
+        I accept the <a class="auth-link" href="#">Terms and Conditions</a>
+      </label>
+    </div>
+
+    <!-- Кнопка отправки -->
+    <button type="submit" class="btn-submit">Get started</button>
+  </form>
+</div>
+    </div>
+</section>
+{% comment %} {% include 'footer.html' %} {% endcomment %}
+
+<script src="{% static 'assets/js/main.js' %}" defer></script>
+
+</body>
+</html>

@@ -23,110 +23,77 @@
 
   <main id="main">
 
-    <section class="hero">
-      <div class="container">
-        <div class="bento">
+    <section class="hero2">
+      <div class="container hero2__inner">
+        <h1 class="hero2__title">
+          <span class="hero2__line"><span>Tech that just works.</span></span>
+        </h1>
+        <p class="hero2__sub">Phones, laptops, audio and cameras from brands you trust.</p>
 
-          <article class="bento-card bento-card--lg">
-            <div class="sparkle"></div>
-            <div>
-              <span class="eyebrow">⚡ Audio &middot; Featured</span>
-              <h2>Apple HomePod<br />2nd Gen Speaker</h2>
-              <p>Apple ecosystem with high-quality audio playback while serving as a hub for controlling smart home
-                devices. Spatial audio, room-sensing tech.</p>
-              <a href="product.html" class="btn btn--paper">Shop Now
-                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </a>
-              <div class="dots"><span class="active"></span><span></span><span></span></div>
+        <form class="sbar" role="search" method="get" action="{% url 'list_shop' %}">
+          <div class="sbar__inner">
+            <svg class="sbar__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.3-4.3" />
+            </svg>
+            <div class="sbar__field">
+              <input id="hero-search" type="search" name="q" aria-label="Search the store" autocomplete="off" />
+              <span class="sbar__ghost" aria-hidden="true"><span class="sbar__ghost-text">Search</span><span class="sbar__caret"></span></span>
             </div>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900&q=80&auto=format&fit=crop"
-              alt="HomePod speaker" />
-          </article>
-
-          <article class="bento-card bento-card--purple">
-            <div class="sparkle"></div>
-            <span class="eyebrow">Wearables</span>
-            <h3 style="font-size:var(--text-xl); line-height:1.15">Explore<br />Apple Watch</h3>
-            <a href="product.html" class="shop-now">Shop Now
-              <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            <button type="submit" class="sbar__btn">
+              Search
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                   stroke-linejoin="round" />
               </svg>
-            </a>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80&auto=format&fit=crop"
-              alt="Apple Watch" />
-          </article>
-
-          <article class="bento-card bento-card--teal">
-            <div class="sparkle"></div>
-            <span class="eyebrow">Latest Phones</span>
-            <h3 style="font-size:var(--text-xl); line-height:1.15">Galaxy S24<br />Ultra · 5G</h3>
-            <a href="product.html" class="shop-now">Shop Now
-              <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </a>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80&auto=format&fit=crop"
-              alt="Samsung Galaxy phone" />
-          </article>
-
-          <div class="bento-row">
-            <article class="bento-card bento-card--orange">
-              <div class="sparkle"></div>
-              <span class="eyebrow">Cameras</span>
-              <h3 style="font-size:var(--text-lg); line-height:1.2">Samsung<br />Gear Camera</h3>
-              <a href="product.html" class="shop-now">Shop Now
-                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </a>
-              <img class="product"
-                src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=500&q=80&auto=format&fit=crop"
-                alt="Camera" />
-            </article>
-
-            <article class="bento-card bento-card--green">
-              <div class="sparkle"></div>
-              <span class="eyebrow">Audio</span>
-              <h3 style="font-size:var(--text-lg); line-height:1.2">Beats<br />Studio Buds</h3>
-              <a href="product.html" class="shop-now">Shop Now
-                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </a>
-              <img class="product"
-                src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&q=80&auto=format&fit=crop"
-                alt="Earbuds" />
-            </article>
-
-            <article class="bento-card bento-card--black">
-              <div class="sparkle"></div>
-              <span class="eyebrow">DSLR</span>
-              <h3 style="font-size:var(--text-lg); line-height:1.2">Hero Camera<br />X-Series</h3>
-              <a href="product.html" class="shop-now">Shop Now
-                <svg width="12" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </a>
-              <img class="product"
-                src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500&q=80&auto=format&fit=crop"
-                alt="DSLR camera" />
-            </article>
+            </button>
           </div>
-
-        </div>
+        </form>
       </div>
     </section>
+
+    <script>
+      (function () {
+        var input = document.getElementById('hero-search');
+        var ghost = document.querySelector('.sbar__ghost');
+        var ghostText = document.querySelector('.sbar__ghost-text');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function toggleGhost() { ghost.classList.toggle('is-hidden', !!input.value); }
+        input.addEventListener('input', toggleGhost);
+
+        if (reduce) return;
+
+        var words = ['AirPods Pro', 'Galaxy S24 Ultra', 'MacBook Air', 'Sony WH-1000XM5', 'iPad mini'];
+        var w = 0, i = 0, deleting = false;
+        function type() {
+          var word = words[w];
+          i += deleting ? -1 : 1;
+          ghostText.textContent = 'Search ' + word.slice(0, i);
+          var delay = deleting ? 35 : 85;
+          if (!deleting && i === word.length) { deleting = true; delay = 1800; }
+          else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
+          setTimeout(type, delay);
+        }
+        setTimeout(type, 1500);
+      })();
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var items = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.15 });
+        items.forEach(function (el) { io.observe(el); });
+      });
+
+    </script>
 
     <section class="section" style="padding-top: var(--s5)">
       <div class="container">
@@ -140,120 +107,77 @@
           </a>
         </div>
 
-        <div class="tabs" role="tablist">
-          {% for category in categories %}
-            <button class="tab" role="tab">{{ category.title }}</button>
-          {% endfor %}
-        </div>
-
-        <div class="products">
+        <div class="products products--trend">
           {% for product in products %}
-          <article class="product-card">
+          <article class="product-card product-card--trend reveal" style="--i: {{ forloop.counter0 }}">
             <div class="img-wrap">
-              <button class="wishlist" aria-label="Wishlist">♡</button>
+              <a href="{% url 'add_to_wishlist' product.id %}" class="wishlist" aria-label="Add to wishlist">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </a>
               {% if product.image %}
-              <img src="{{ product.image.url }}" alt="{{ product.title }}" />
+              <img src="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy" />
               {% endif %}
             </div>
-            {% if product.count > 0 %}
-            <div class="stock"><span class="dot"></span>In stock · {{ product.count }} items</div>
-            {% else %}
-            <div class="stock">Out of stock</div>
-            {% endif %}
             <a href="{% url 'product_detail' product.id %}" class="name">{{ product.title }}</a>
-            <div class="price"><span class="now">{{ product.price }} {{ product.currency }}</span></div>
-            <a href="{% url 'add_to_cart' product.id %}" class="btn">Order now →</a>
-          </article>
-          {% empty %}
-          <p>Товаров пока нет</p>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="discount-row">
-          <article class="discount-card discount-card--watch">
-            <span class="meta">THIS WEEK ONLY</span>
-            <h3>Mega Discounts<br /><span class="pct">50% Off</span></h3>
-            <a href="shop.html" class="shop-now">Shop Now
-              <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </a>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&q=80&auto=format&fit=crop"
-              alt="Smart watch" />
-          </article>
-          <article class="discount-card discount-card--airpods">
-            <span class="meta">LIMITED EDITION</span>
-            <h3>Studio Buds Pro<br /><span class="pct">30% Off</span></h3>
-            <a href="shop.html" class="shop-now">Shop Now
-              <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </a>
-            <img class="product"
-              src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80&auto=format&fit=crop"
-              alt="Earbuds" />
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top: var(--s5)">
-      <div class="container">
-        <div class="section-head">
-          <h2>Shop by category</h2>
-          <a href="shop.html" class="view-all">View all products
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-              <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </a>
-        </div>
-        <div class="cats-grid">
-          {% for category in categories %}
-            <a href="{% url 'category_detail' category.id %}" class="cat-tile">
-              <div class="pic"><img
-                  src="{{ category.image.url }}"
-                  alt="" /></div>
-              <div class="name">{{ category.title }}</div>
-              <div class="count">{{ category.product_category.count }} Products</div>
-            </a>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="section-head">
-          <h2>Just for you</h2>
-          <a href="shop.html" class="view-all">More picks
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-              <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </a>
-        </div>
-        <div class="compact-row">
-          {% for recom in recoms %}
-          <article class="compact-card">
-            <div class="pic"><img
-                src="{{ recom.image.url }}"
-                alt="" /></div>
-            <div>
-              <div class="stock">IN STOCK · 12</div>
-              <div class="name">{{ recom.title }}</div>
-              <div class="price">{{ recom.currency }} {{ recom.price }}</div>
-              <a href="{% url 'cart' %}" class="btn">Order Now</a>
+            {% if product.count > 0 %}<div class="stock">{{ product.count }} items left</div>{% else %}<div class="stock">Out of stock</div>{% endif %}
+            <div class="product-card__foot">
+              <span class="product-card__price">{{ product.price }} <small>{{ product.currency }}</small></span>
+              <a href="{% url 'add_to_cart' product.id %}" class="product-card__buy">
+                Order now
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                  <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </a>
             </div>
           </article>
+          {% empty %}
+          <p class="products-empty">Товаров пока нет</p>
           {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="picks-band">
+          <div class="section-head picks-band__head">
+            <h2>Just for you</h2>
+            <a href="{% url 'list_shop' %}" class="view-all">More picks
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+          <div class="picks">
+            {% for recom in recoms %}
+            <article class="pick reveal" style="--i: {{ forloop.counter0 }}">
+              <a href="{% url 'product_detail' recom.id %}" class="pick__pic">
+                {% if recom.image %}<img src="{{ recom.image.url }}" alt="{{ recom.title }}" loading="lazy" />{% endif %}
+              </a>
+              <div class="pick__body">
+                {% if recom.category %}<span class="pick__cat">{{ recom.category.title }}</span>{% endif %}
+                <a href="{% url 'product_detail' recom.id %}" class="pick__name">{{ recom.title }}</a>
+                {% if recom.count > 0 %}<span class="pick__stock">{{ recom.count }} items left</span>{% else %}<span class="pick__stock">Out of stock</span>{% endif %}
+                <div class="pick__foot">
+                  <span class="product-card__price">{{ recom.price }} <small>{{ recom.currency }}</small></span>
+                  <a href="{% url 'add_to_cart' recom.id %}" class="product-card__buy">
+                    Order now
+                    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                    <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
         </div>
       </div>
     </section>
@@ -261,12 +185,9 @@
     <section class="brands">
       <div class="container">
         <div class="brand-row">
-          <a href="#" class="brand-logo">HP</a>
-          <a href="#" class="brand-logo">Huawei</a>
-          <a href="#" class="brand-logo">Nokia</a>
-          <a href="#" class="brand-logo">Samsung</a>
-          <a href="#" class="brand-logo">Canon</a>
-          <a href="#" class="brand-logo">Sony</a>
+          {% for company in companies %}
+          <a href="{% url 'company_detail' company.id %}" class="brand-logo">{{ company.title }}</a>
+          {% endfor %}
         </div>
       </div>
     </section>
@@ -280,9 +201,9 @@
               <p>Drop your email and we'll send a one-time discount, plus first-look offers on the gear we just got in.
                 Unsubscribe anytime.</p>
             </div>
-            <form class="newsletter-form"
-              onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓';">
-              <input type="email" required placeholder="Enter your email" aria-label="Email address" />
+            <form class="newsletter-form" method="post" action="{% url 'subscribe' %}">
+              {% csrf_token %}
+              <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" />
               <button class="btn" type="submit">Subscribe →</button>
             </form>
           </div>

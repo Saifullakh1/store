@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'categories',
     'cart',
     'wishlist',
+    'users'
 ]
 
 MIDDLEWARE = [
@@ -135,3 +136,7 @@ MEDIA_ROOT = 'media'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+EMAIL_BACKEND = 'cart.email_backend.ReadableConsoleBackend'
+DEFAULT_FROM_EMAIL = 'Sprylo <noreply@sprylo.local>'

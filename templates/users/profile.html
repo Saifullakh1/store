@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Profile — Sprylo</title>
+    <meta name="theme-color" content="#4F46E5"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"/>
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}"/>
+</head>
+{% include 'navbar.html' %}
+
+<body>
+
+<section style="background: var(--paper)">
+    <div class="container">
+        <div class="auth-card">
+            <div class="profile-head">
+                <div class="profile-avatar">{{ user.username|first|upper }}</div>
+                <h1 class="auth-title">{{ user.username }}</h1>
+                {% if user.first_name or user.last_name %}
+                    <p class="auth-subtitle">{{ user.first_name }} {{ user.last_name }}</p>
+                {% endif %}
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-row">
+                    <span class="profile-label">Username</span>
+                    <span class="profile-value">{{ user.username }}</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Email</span>
+                    <span class="profile-value">{{ user.email|default:"—" }}</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">First name</span>
+                    <span class="profile-value">{{ user.first_name|default:"—" }}</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Last name</span>
+                    <span class="profile-value">{{ user.last_name|default:"—" }}</span>
+                </div>
+                <div class="profile-row">
+                    <span class="profile-label">Member since</span>
+                    <span class="profile-value">{{ user.date_joined|date:"d.m.Y" }}</span>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <a href="{% url 'wishlist' %}" class="profile-btn">Wishlist</a>
+                <a href="{% url 'cart' %}" class="profile-btn">Cart</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% include 'footer.html' %}
+
+<script src="{% static 'assets/js/main.js' %}" defer></script>
+
+</body>
+</html>
