@@ -21,19 +21,38 @@
 
 <section style="background: var(--paper)">
     <div class="container">
-        <div class="newsletter">
-            <div class="newsletter-grid">
-                <form class="newsletter-form" method="post" action="{% url 'login' %}">
-                    {% csrf_token %}
+        <div class="auth-card">
+  <div class="auth-header">
+    <h1 class="auth-title">Sign in</h1>
+    <p class="auth-subtitle">
+      Don't have an account?
+      <a class="auth-link" href="{% url 'register' %}">Sign up here</a>
+    </p>
+  </div>
 
-                    <input type="username" name="username" required placeholder="Enter your username"
-                           aria-label="Username"/>
-                    <input type="password" name="password" required placeholder="Enter your password"
-                           aria-label="Password"/>
-                    <button class="btn" type="submit">Subscribe →</button>
-                </form>
-            </div>
-        </div>
+  <form class="auth-form" method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    <!-- Разделитель OR -->
+    <div class="divider">Or</div>
+
+    <!-- Сетка инпутов -->
+    <div class="form-grid">
+      <div class="input-group full-width">
+        <input type="text" id="username" name="username" class="form-input" placeholder=" " required>
+        <label for="username" class="form-label">Username</label>
+      </div>
+
+      <div class="input-group full-width">
+        <input type="password" id="password" name="password" class="form-input" placeholder=" " required>
+        <label for="password" class="form-label">Password</label>
+      </div>
+    </div>
+
+    <!-- Кнопка отправки -->
+    <button type="submit" class="btn-submit">Sign in</button>
+  </form>
+</div>
     </div>
 </section>
 {% include 'footer.html' %}
