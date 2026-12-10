@@ -1,5 +1,5 @@
 from django.shortcuts import get_object_or_404, render
-from .models import Product, Category, Company
+from .models import Product, Category, Company, Banner
 import random
 
 
@@ -9,7 +9,9 @@ def index(request):
     companies = Company.objects.all()
     products_list = list(products)
     recoms = random.sample(products_list, k=min(2, len(products_list)))
+    banners = Banner.objects.all()
     return render(request, 'index.html', {
+        'banners': banners,
         'products': products[:5],
         'categories': categories,
         'companies': companies,

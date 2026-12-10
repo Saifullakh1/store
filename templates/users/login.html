@@ -30,7 +30,7 @@
     </p>
   </div>
 
-  <form class="auth-form" method="post" action="{% url 'login' %}">
+  <form class="auth-form" method="post" action="{% url 'login' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}">
     {% csrf_token %}
 
     <!-- Разделитель OR -->

@@ -8,7 +8,17 @@
 
         <nav class="main-nav" aria-label="Primary">
             <a href="{% url 'index' %}" {% if current == 'index' %}aria-current="page"{% endif %}>Home</a>
-            <a href="{% url 'list_shop' %}" {% if current == 'list_shop' or current == 'category_detail' or current == 'company_detail' or current == 'product_detail' %}aria-current="page"{% endif %}>Shop</a>
+            <a href="{% url 'list_shop' %}" {% if current == 'list_shop' or current == 'company_detail' or current == 'product_detail' %}aria-current="page"{% endif %}>Shop</a>
+            <div class="nav-dropdown">
+                <a href="{% url 'list_shop' %}" {% if current == 'category_detail' %}aria-current="page"{% endif %}>Categories ▾</a>
+                <div class="nav-dropdown__menu">
+                    {% for cat in nav_categories %}
+                    <a href="{% url 'category_detail' cat.id %}">{{ cat.title }}</a>
+                    {% empty %}
+                    <a href="{% url 'list_shop' %}">All products</a>
+                    {% endfor %}
+                </div>
+            </div>
             <a href="contact.html">Contact</a>
         </nav>
 
@@ -24,6 +34,7 @@
                 </span>
                 {{ user.username }}
             </a>
+            <a href="{% url 'logout' %}" class="header-auth-link">Log out</a>
             {% endif %}
             <a href="{% url 'wishlist' %}" class="icon-btn" aria-label="Wishlist">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -59,6 +70,9 @@
     </div>
     <a href="{% url 'index' %}">Home</a>
     <a href="{% url 'list_shop' %}">Shop</a>
+    {% for cat in nav_categories %}
+    <a href="{% url 'category_detail' cat.id %}" style="padding-left: var(--s5)">{{ cat.title }}</a>
+    {% endfor %}
     <a href="contact.html">Contact</a>
     {% if not user.is_authenticated %}
     <a href="{% url 'login' %}">Sign in</a>
