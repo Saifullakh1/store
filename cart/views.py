@@ -15,6 +15,10 @@ def cart(request):
     discount = subscriber.discount if subscriber else 0
     discount_sum = total * discount // 100
     final_total = total - discount_sum
+    print("user", request.user)
+    print(request.user.id)
+    print(request.user.email)
+
 
     return render(request, 'cart.html', {
         'cartItems': cart_items,

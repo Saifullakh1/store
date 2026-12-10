@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'categories',
     'cart',
     'wishlist',
+    'users'
 ]
 
 MIDDLEWARE = [
