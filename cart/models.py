@@ -1,11 +1,13 @@
 from django.db import models
 from products.models import Product
 from django.utils import timezone
+from django.contrib.auth.models import User
 
 
 
 class CartItem(models.Model):
-    product_link = models.ForeignKey(Product, on_delete=models.CASCADE, unique=True, related_name="Продукт")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='cart_items', verbose_name='Пользователь')
+    product_link = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="Продукт")
     amount = models.IntegerField(verbose_name="Количество", default=1)
     created_at = models.DateTimeField(default=timezone.now)
     

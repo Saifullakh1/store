@@ -4,11 +4,13 @@ from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 from .models import CartItem, Subscriber
 from products.models import Product
+from django.contrib.auth.decorators import login_required
 
 
 
+@login_required
 def cart(request):
-    cart_items = CartItem.objects.all()
+    cart_items = CartItem.objects.filter(user=request.user)
     total = sum(item.product_link.price * item.amount for item in cart_items)
 
     subscriber = Subscriber.objects.order_by('-created_at').first()
@@ -52,30 +54,34 @@ def subscribe(request):
     return redirect('cart')
 
 
+@login_required
 def add_to_cart(request, pk):
     product = get_object_or_404(Product, pk=pk)
-    item, created = CartItem.objects.get_or_create(product_link=product)
+    item, created = CartItem.objects.get_or_create(user=request.user, product_link=product)
     if not created:
         item.amount += 1
         item.save()
     return redirect('cart')
 
 
+@login_required
 def remove_from_cart(request, pk):
-    item = get_object_or_404(CartItem, pk=pk)
+    item = get_object_or_404(CartItem, pk=pk, user=request.user)
     item.delete()
     return redirect('cart')
 
 
+@login_required
 def increase_amount(request, pk):
-    item = get_object_or_404(CartItem, pk=pk)
+    item = get_object_or_404(CartItem, pk=pk, user=request.user)
     item.amount += 1
     item.save()
     return redirect('cart')
 
 
+@login_required
 def decrease_amount(request, pk):
-    item = get_object_or_404(CartItem, pk=pk)
+    item = get_object_or_404(CartItem, pk=pk, user=request.user)
     if item.amount > 1:
         item.amount -= 1
         item.save()

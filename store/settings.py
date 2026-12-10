@@ -140,3 +140,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 EMAIL_BACKEND = 'cart.email_backend.ReadableConsoleBackend'
 DEFAULT_FROM_EMAIL = 'Sprylo <noreply@sprylo.local>'
+LOGIN_URL = 'login'
