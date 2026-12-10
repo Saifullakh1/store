@@ -15,10 +15,10 @@ def register(request):
                 user = User.objects.create_user(username=username, email=email)
                 user.set_password(password1)
                 user.save()
-                login(request, user)
+                auth_login(request, user)
                 return redirect('index')
             except:
-                return messages.error(request, 'Not correct some value')
+                messages.error(request, 'Not correct some value')
     else:
         messages.error(request, 'Not correct password')
     return render(request, 'users/register.html')

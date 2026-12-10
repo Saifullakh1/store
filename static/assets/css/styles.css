@@ -888,6 +888,31 @@ input, select, textarea { font: inherit; color: inherit; }
 .newsletter-form .btn { background: var(--ink); color: var(--paper); border-radius: 999px; }
 .newsletter-form .btn:hover { background: var(--indigo-deep); }
 
+.newsletter-msg {
+  display: flex; align-items: center; gap: 10px;
+  margin: 14px 0 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--paper);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  animation: newsletter-msg-in 400ms cubic-bezier(.2,.8,.2,1);
+}
+.newsletter-msg::before {
+  content: "";
+  width: 8px; height: 8px; flex: none;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.newsletter-msg--success::before { background: #34d399; }
+.newsletter-msg--error::before { background: #fb7185; }
+.newsletter-msg--info::before { background: #fbbf24; }
+@keyframes newsletter-msg-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--ink);
@@ -1861,7 +1886,6 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 .product-card__buy svg { transition: transform 200ms var(--ease); }
 
-/* если карточка узкая — цена сверху, кнопка снизу на всю ширину */
 .product-card--trend { container-type: inline-size; }
 @container (max-width: 260px) {
   .product-card__foot { flex-wrap: wrap; gap: 10px; }

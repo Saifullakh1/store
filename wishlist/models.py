@@ -1,11 +1,13 @@
 from django.db import models
 from products.models import Product
 from django.utils import timezone
+from django.contrib.auth.models import User
 
 
 
 class FavoriteItem(models.Model):
-    product_link = models.ForeignKey(Product, on_delete=models.CASCADE, unique=True, related_name="ИзбранныйПродукт")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True)
+    product_link = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="ИзбранныйПродукт")
     created_at = models.DateTimeField(default=timezone.now)
     
     def __str__(self):

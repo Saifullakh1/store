@@ -138,5 +138,21 @@ MEDIA_ROOT = 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-EMAIL_BACKEND = 'cart.email_backend.ReadableConsoleBackend'
-DEFAULT_FROM_EMAIL = 'Sprylo <noreply@sprylo.local>'
+try:
+    from store.email_secrets import EMAIL_HOST_USER, EMAIL_HOST_PASSWORD
+except ImportError:
+    EMAIL_HOST_USER = ''
+    EMAIL_HOST_PASSWORD = ''
+
+if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_HOST = 'smtp.gmail.com'
+    EMAIL_PORT = 587
+    EMAIL_USE_TLS = True
+    EMAIL_TIMEOUT = 10
+    DEFAULT_FROM_EMAIL = f'Sprylo <{EMAIL_HOST_USER}>'
+else:
+    EMAIL_BACKEND = 'cart.email_backend.ReadableConsoleBackend'
+    DEFAULT_FROM_EMAIL = 'Sprylo <noreply@sprylo.local>'
+
+LOGIN_URL = 'login'
