@@ -16,3 +16,13 @@ def category_detail(request, pk):
         'categories': categories,
         'companies': companies,
     })
+
+
+def shop(request):
+    products = Product.objects.all()
+    categories = Category.objects.all()
+
+    return render(request, 'shop.html', {
+        'products': products,
+        'categories': categories,
+    })

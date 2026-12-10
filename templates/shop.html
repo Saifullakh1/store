@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ category.title }} — Sprylo</title>
+  <title>{{ category.title|default:"All products" }} — Sprylo</title>
   <meta name="description" content="Browse the full Sprylo catalogue — smartphones, laptops, cameras, audio, wearables, and gaming. Filter by brand, price, and rating." />
   <meta name="theme-color" content="#4F46E5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,8 +21,8 @@
 
     <section class="page-head">
       <div class="container">
-        <div class="crumbs"><a href="{% url 'index' %}">Home</a> <span class="sep">›</span> <span>{% firstof category.title company.title "Shop" %}</span></div>
-        <h1>{% firstof category.title company.title "Shop" %}</h1>
+        <div class="crumbs"><a href="{% url 'index' %}">Home</a> <span class="sep">›</span> <span>{{ category.title|default:"All products" }}</span></div>
+        <h1>{{ category.title|default:"All products" }}</h1>
         <p>{{ products|length }} product{{ products|length|pluralize }}.</p>
       </div>
     </section>
