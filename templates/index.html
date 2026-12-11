@@ -13,7 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+   <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}" />
 </head>
 
 <body>
@@ -94,6 +95,34 @@
       });
 
     </script>
+
+    <section class="section" style="padding-top: var(--s5)">
+      <div class="container">
+        <div class="swiper banner-swiper">
+          <div class="swiper-wrapper">
+            {% for product in products %}
+            <div class="swiper-slide">
+              <article class="bento-card bento-card--lg">
+                <div class="sparkle"></div>
+                <div>
+                  <span class="eyebrow">{{ product.category.title }}</span>
+                  <h2>{{ product.title }}</h2>
+                  <p>{{ product.description|truncatechars:120 }}</p>
+                  <a href="{% url 'product_detail' product.pk %}" class="btn btn--paper">Shop Now →</a>
+                </div>
+                {% if product.image %}
+                <img class="product" src="{{ product.image.url }}" alt="{{ product.title }}">
+                {% endif %}
+              </article>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+    </section>
 
     <section class="section" style="padding-top: var(--s5)">
       <div class="container">
@@ -216,6 +245,16 @@
   {% include 'footer.html' %}
 
   <script src="{% static 'assets/js/main.js' %}" defer></script>
+   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    new Swiper('.banner-swiper', {
+      loop: true,
+      autoplay: { delay: 4000 },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    });
+  </script>
+
 </body>
 
 </html>
