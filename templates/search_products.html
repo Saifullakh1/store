@@ -1,0 +1,14 @@
+<form method="GET" action="{% url 'search' %}">
+    <input type="text" name="q" placeholder="Search posts...">
+    <button type="submit">Search</button>
+</form>
+
+{% if products %}
+    <ul>
+    {% for product in products %}
+        <li>{{ product.title }}</li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No products found</p>
+{% endif %}

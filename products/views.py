@@ -48,3 +48,9 @@ def company_detail(request, pk):
         'categories': categories,
         'companies': companies,
     })
+
+
+def search(request):
+    q = request.GET['q']
+    products = Product.objects.filter(title__icontains=q)
+    return render(request, 'search_products.html', {'products': products})

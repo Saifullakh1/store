@@ -141,8 +141,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 try:
     from store.email_secrets import EMAIL_HOST_USER, EMAIL_HOST_PASSWORD
 except ImportError:
-    EMAIL_HOST_USER = ''
-    EMAIL_HOST_PASSWORD = ''
+    EMAIL_HOST_USER = 'saifullakh35@gmail.com'
+    EMAIL_HOST_PASSWORD = 'chcgjoooxmrujrxv'
 
 if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD:
     EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
