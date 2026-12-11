@@ -192,7 +192,7 @@
       </div>
     </section>
 
-    <section style="background: var(--paper)">
+    <section id="newsletter" style="background: var(--paper)">
       <div class="container">
         <div class="newsletter">
           <div class="newsletter-grid">
@@ -201,11 +201,16 @@
               <p>Drop your email and we'll send a one-time discount, plus first-look offers on the gear we just got in.
                 Unsubscribe anytime.</p>
             </div>
-            <form class="newsletter-form" method="post" action="{% url 'subscribe' %}">
-              {% csrf_token %}
-              <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" />
-              <button class="btn" type="submit">Subscribe →</button>
-            </form>
+            <div>
+              <form class="newsletter-form" method="post" action="{% url 'subscribe' %}">
+                {% csrf_token %}
+                <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" />
+                <button class="btn" type="submit">Subscribe →</button>
+              </form>
+              {% for message in messages %}
+                <p class="newsletter-msg newsletter-msg--{{ message.tags }}">{{ message }}</p>
+              {% endfor %}
+            </div>
           </div>
         </div>
       </div>
